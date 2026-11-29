@@ -4,7 +4,7 @@ const FILES_TO_CACHE = [
   './index.html',
   './manifest.json',
   './icon-512.png',
-  encodeURI('./L_Algèbre_Linéaire_Expliquée_de_Zéro_(Niveau_CP1_à_L2_EEA)(1).html')
+  encodeURI('./L_Algèbre_Linéaire_Expliquée_de_Zéro_(Niveau_CP1_à_L2_EEA) (1).html')
 ];
 self.addEventListener('install', (event) => {
   event.waitUntil(
