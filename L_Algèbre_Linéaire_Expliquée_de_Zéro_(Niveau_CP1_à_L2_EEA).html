@@ -1,0 +1,2183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Algèbre Linéaire L2 EEA — Du Niveau 0 CP1 à la Maîtrise Examen &amp; Circuits</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-bg: #e7f3ec;
+      --warning: #d99000;
+      --warning-bg: #fdf4dc;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (narrative) */
+      --display-size: clamp(2.1rem, 1.4rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.1rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1260px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Dossier Header */
+    .hero-wrap {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-md);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      margin: 0;
+      color: var(--on-surface);
+      max-width: 24ch;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+      max-width: 65ch;
+      line-height: 1.45;
+    }
+    .hero-intro {
+      margin-top: var(--space-md);
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+
+    /* Overview KPI strip */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .fc-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-size: 1.65rem;
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 0;
+      line-height: 1.2;
+    }
+    .figure-card .fc-sub {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Control Deck (Level Switcher) */
+    .control-deck {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .control-deck-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .control-deck-title {
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 0;
+    }
+    .level-pills {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .level-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: 2px;
+      padding: 0.65rem 0.75rem;
+      min-height: 44px;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .level-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .level-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .level-btn .lvl-tag {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .level-btn.is-active .lvl-tag {
+      color: var(--primary-container);
+    }
+    .level-btn .lvl-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.25;
+    }
+    .level-slider-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .level-slider-row label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+    .level-slider-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--secondary);
+      min-height: 36px;
+      cursor: pointer;
+    }
+    .level-desc-badge {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      position: sticky;
+      top: var(--space-lg);
+      align-self: start;
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .sidebar-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-sm);
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .toc-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      padding: 0.45rem 0.5rem;
+      text-decoration: none;
+      color: var(--on-surface);
+      font-size: 0.85rem;
+      font-weight: 500;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container-high);
+    }
+    .toc-link.is-done {
+      color: var(--positive);
+    }
+    .toc-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+    .toc-status {
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      padding: 1px 5px;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+    }
+    .toc-link.is-done .toc-status {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .sidebar-progress {
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .progress-bar-track {
+      height: 8px;
+      background: var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin: var(--space-xs) 0;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .reset-btn {
+      margin-top: var(--space-sm);
+      width: 100%;
+      padding: 0.45rem 0.65rem;
+      min-height: 44px;
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+    .reset-btn:hover { background: var(--surface-container-high); }
+
+    /* Main Content Column */
+    .main-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+    }
+
+    /* Exercise Section */
+    .ex-section {
+      scroll-margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .ex-header {
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .ex-chap-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .ex-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      margin: 0;
+    }
+    .ex-subtitle {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0;
+    }
+
+    /* Statement Box */
+    .enonce-card {
+      background: var(--surface-container);
+      border-left: 4px solid var(--secondary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+      margin-bottom: var(--space-md);
+    }
+    .enonce-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      font-weight: 600;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .enonce-body {
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+
+    /* CP1 Metaphor Anchor */
+    .metaphor-banner {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 4px solid var(--primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .metaphor-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: var(--space-xs);
+    }
+    .metaphor-text h4 {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      margin: 0 0 var(--space-xs);
+    }
+    .metaphor-text p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--on-surface);
+    }
+    .metaphor-svg-box {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Interactive Stepper */
+    .stepper-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .stepper-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .stepper-counter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .stepper-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0.5rem 0.85rem;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-done {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .btn-done.is-completed {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .steps-list {
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .step-item {
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background: var(--background);
+      animation: stepReveal var(--dur-short) var(--ease-out);
+    }
+    .step-item.is-latest {
+      border-color: var(--secondary);
+      box-shadow: inset 3px 0 0 var(--secondary);
+    }
+    @keyframes stepReveal {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .step-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+    .step-num-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--on-surface);
+    }
+    .step-rule-badge {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      background: var(--surface-container);
+      color: var(--secondary);
+      padding: 2px 7px;
+      border-radius: var(--badge-radius);
+      border: 1px solid var(--outline-variant);
+    }
+    .step-math {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      margin: var(--space-xs) 0 var(--space-sm);
+      overflow-x: auto;
+      font-size: 0.98rem;
+    }
+    .step-explain {
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      line-height: 1.55;
+      max-width: 68ch;
+    }
+
+    /* Pourquoi ce calcul / Anti-piège */
+    .why-toggle-box {
+      margin-top: var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+    }
+    .why-toggle-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      background: transparent;
+      border: 0;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--tertiary);
+      cursor: pointer;
+      text-align: left;
+    }
+    .why-toggle-btn:hover { background: var(--surface-container); }
+    .why-content {
+      display: none;
+      padding: 0 var(--space-md) var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      font-size: 0.93rem;
+    }
+    .why-content.is-open { display: block; }
+    .trap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+    .trap-box {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+    }
+    .trap-box.is-trap { border-left: 3px solid var(--error); }
+    .trap-box.is-astuce { border-left: 3px solid var(--positive); }
+    .trap-box strong {
+      display: block;
+      font-size: 0.82rem;
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .trap-box.is-trap strong { color: var(--error); }
+    .trap-box.is-astuce strong { color: var(--positive); }
+
+    /* Simulators (Ex 7 RC & Ex 8 Magnetic Coils) */
+    .sim-card {
+      margin-top: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .sim-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .sim-title {
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 0;
+    }
+    .sim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 270px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .sim-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .ctrl-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .ctrl-group label {
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+    }
+    .ctrl-group input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    .sim-visuals {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .sim-svg-panel {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      min-height: 200px;
+    }
+    .sim-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: var(--space-sm);
+    }
+    .sim-metric {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+    .sim-metric span {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .sim-metric strong {
+      font-family: var(--font-label);
+      font-size: 1.05rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--secondary);
+    }
+    .sim-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+    .preset-btn {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      padding: 0.35rem 0.55rem;
+      min-height: 36px;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+    }
+    .preset-btn:hover { background: var(--surface-container-high); }
+
+    /* Footer */
+    .page-footer {
+      max-width: 1260px;
+      margin: var(--space-xl) auto 0;
+      padding: var(--space-lg);
+      border-top: var(--section-rule);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    @media (max-width: 900px) {
+      .page-grid { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .level-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .metaphor-banner { grid-template-columns: 1fr; }
+      .sim-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .hero-wrap, .page-grid { padding: var(--space-md); }
+      .level-pills { grid-template-columns: 1fr; }
+      .steps-list { padding: var(--space-sm); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero-wrap">
+    <div class="dossier-bar">
+      <div class="dossier-left">
+        <span class="dossier-pill">Parcours L2 EEA</span>
+        <span class="dossier-meta">Université Aube Nouvelle · Tronc commun EI – EEA – ELN · Fiche complète (Ex. 1 à 8)</span>
+      </div>
+      <span class="dossier-meta" id="header-progress-label">0 / 8 exercices validés</span>
+    </div>
+
+    <h1 class="title">Algèbre Linéaire Pas à Pas : du Niveau 0 CP1 à l’Ingénieur EEA</h1>
+    <p class="standfirst">
+      Plateforme interactive conçue pour Da David : chaque calcul matriciel, réduction de Gauss, produit scalaire et circuit couplé décortiqué ligne par ligne, du concret sans jargon jusqu’à la rédaction parfaite d’examen.
+    </p>
+    <p class="hero-intro">
+      Ne sautez plus jamais une ligne de calcul « évidente ». Réglez le curseur pédagogique ci-dessous pour transformer instantanément chaque démonstration : commencez au <strong>Niveau 0 (CP1)</strong> avec des images mentales et chaque changement de signe expliqué, puis montez progressivement vers le <strong>Niveau Examen L2</strong> et la lecture physique <strong>Ingénieur EEA</strong>.
+    </p>
+
+    <div class="summary-strip">
+      <div class="figure-card">
+        <span class="fc-label">Couverture du TD</span>
+        <div class="value">8 / 8</div>
+        <div class="fc-sub">Exercices complets avec corrigé détaillé et vérifié</div>
+      </div>
+      <div class="figure-card">
+        <span class="fc-label">Niveaux de lecture</span>
+        <div class="value">4 modes</div>
+        <div class="fc-sub">CP1 imagé, Débutant, Examen L2, Ingénieur EEA</div>
+      </div>
+      <div class="figure-card">
+        <span class="fc-label">Simulateurs physiques</span>
+        <div class="value">RC &amp; Bobines</div>
+        <div class="fc-sub">Modes propres (Ex. 7) et couplage magnétique (Ex. 8)</div>
+      </div>
+      <div class="figure-card">
+        <span class="fc-label">Sauvegarde auto</span>
+        <div class="value" id="kpi-completed">0 %</div>
+        <div class="fc-sub">Progression et niveau conservés entre vos sessions</div>
+      </div>
+    </div>
+
+    <!-- Global Level Selector -->
+    <section class="control-deck" aria-label="Curseur de niveau d'explication">
+      <div class="control-deck-head">
+        <h2 class="control-deck-title">Curseur de niveau d’explication</h2>
+        <span class="level-desc-badge" id="active-level-summary">Mode actif : Niveau 0 (CP1) — Zéro jargon, chaque signe expliqué</span>
+      </div>
+      <div class="level-pills" role="group" aria-label="Choix du niveau pédagogique">
+        <button type="button" class="level-btn is-active" data-level="0" onclick="setLevelFromButton(0)">
+          <span class="lvl-tag">Niveau 0</span>
+          <span class="lvl-name">CP1 : imagé &amp; sans raccourci</span>
+        </button>
+        <button type="button" class="level-btn" data-level="1" onclick="setLevelFromButton(1)">
+          <span class="lvl-tag">Niveau 1</span>
+          <span class="lvl-name">Étudiant débutant</span>
+        </button>
+        <button type="button" class="level-btn" data-level="2" onclick="setLevelFromButton(2)">
+          <span class="lvl-tag">Niveau 2</span>
+          <span class="lvl-name">Rédaction Examen L2</span>
+        </button>
+        <button type="button" class="level-btn" data-level="3" onclick="setLevelFromButton(3)">
+          <span class="lvl-tag">Niveau 3</span>
+          <span class="lvl-name">Ingénieur EEA (Circuits)</span>
+        </button>
+      </div>
+      <div class="level-slider-row">
+        <label for="level-range">Glisser pour ajuster :</label>
+        <input type="range" id="level-range" min="0" max="3" step="1" value="0" oninput="setLevelFromSlider(this.value)">
+      </div>
+    </section>
+  </header>
+
+  <div class="page-grid">
+    <!-- Sidebar Table of Contents -->
+    <aside class="sidebar" aria-label="Sommaire des exercices">
+      <h2 class="sidebar-title">Plan de la fiche TD</h2>
+      <ul class="toc-list" id="toc-list"></ul>
+      <div class="sidebar-progress">
+        <span class="sidebar-title">Progression de Da David</span>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="sidebar-progress-fill"></div>
+        </div>
+        <span class="dossier-meta" id="sidebar-progress-text">0 sur 8 maîtrisés</span>
+        <button type="button" class="reset-btn" id="reset-progress-btn" onclick="handleResetProgress(this)">Réinitialiser la progression</button>
+      </div>
+    </aside>
+
+    <!-- Main Exercises Stream -->
+    <main class="main-col" id="exercises-container">
+      <div id="ex-1-slot"></div>
+      <div id="ex-2-slot"></div>
+      <div id="ex-3-slot"></div>
+      <div id="ex-4-slot"></div>
+      <div id="ex-5-slot"></div>
+      <div id="ex-6-slot"></div>
+      <div id="ex-7-slot"></div>
+
+      <!-- Static RC Simulator Card (Exercise 7) -->
+      <div class="sim-card" id="rc-sim-card" aria-label="Simulateur du circuit RC couplé">
+        <div class="sim-header">
+          <h3 class="sim-title">Simulateur interactif — Décharge des condensateurs couplés (Ex. 7)</h3>
+          <div class="sim-presets">
+            <button type="button" class="preset-btn" onclick="setRcPreset(2, 0, 1, 1, 0.55)">TD : V(0)=(2,0)</button>
+            <button type="button" class="preset-btn" onclick="setRcPreset(2, 2, 1, 1, 0.5)">Mode commun (2,2)</button>
+            <button type="button" class="preset-btn" onclick="setRcPreset(2, -2, 1, 1, 0.3)">Mode différentiel (2,-2)</button>
+          </div>
+        </div>
+        <div class="sim-grid">
+          <div class="sim-controls">
+            <div class="ctrl-group">
+              <label for="rc-v10">Tension initiale v₁(0) <span id="rc-v10-val">2.0 V</span></label>
+              <input type="range" id="rc-v10" min="-3" max="3" step="0.5" value="2" oninput="onRcControl()">
+            </div>
+            <div class="ctrl-group">
+              <label for="rc-v20">Tension initiale v₂(0) <span id="rc-v20-val">0.0 V</span></label>
+              <input type="range" id="rc-v20" min="-3" max="3" step="0.5" value="0" oninput="onRcControl()">
+            </div>
+            <div class="ctrl-group">
+              <label for="rc-tau">Constante RC <span id="rc-tau-val">1.00 s</span></label>
+              <input type="range" id="rc-tau" min="0.5" max="2.5" step="0.25" value="1" oninput="onRcControl()">
+            </div>
+            <div class="ctrl-group">
+              <label for="rc-time">Curseur temps t <span id="rc-time-val">0.55 s</span></label>
+              <input type="range" id="rc-time" min="0" max="4" step="0.05" value="0.55" oninput="onRcControl()">
+            </div>
+          </div>
+          <div class="sim-visuals">
+            <div class="sim-svg-panel" id="rc-svg-container" style="min-height: 220px;"></div>
+            <div class="sim-metrics">
+              <div class="sim-metric"><span>v₁(t)</span><strong id="rc-m-v1">0.00 V</strong></div>
+              <div class="sim-metric"><span>v₂(t)</span><strong id="rc-m-v2">0.00 V</strong></div>
+              <div class="sim-metric"><span>Énergie E(t)/C</span><strong id="rc-m-e">0.00 J/F</strong></div>
+              <div class="sim-metric"><span>τ₁ / τ₂</span><strong id="rc-m-taus">1.00 / 0.33 s</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ex-8-slot"></div>
+
+      <!-- Static Coil Simulator Card (Exercise 8) -->
+      <div class="sim-card" id="coil-sim-card" aria-label="Simulateur des bobines magnétiques couplées">
+        <div class="sim-header">
+          <h3 class="sim-title">Simulateur interactif — Couplage magnétique et cercle unitaire (Ex. 8)</h3>
+          <div class="sim-presets">
+            <button type="button" class="preset-btn" onclick="setCoilPreset(2, 2, 0.5, 45)">TD Max (k=0.5, +45°)</button>
+            <button type="button" class="preset-btn" onclick="setCoilPreset(2, 2, 0.5, 135)">TD Min (k=0.5, 135°)</button>
+            <button type="button" class="preset-btn" onclick="setCoilPreset(2, 2, 1.0, 135)">Couplage parfait k=1</button>
+          </div>
+        </div>
+        <div class="sim-grid">
+          <div class="sim-controls">
+            <div class="ctrl-group">
+              <label for="coil-l1">Inductance L₁ <span id="coil-l1-val">2.0 H</span></label>
+              <input type="range" id="coil-l1" min="1" max="4" step="0.5" value="2" oninput="onCoilControl()">
+            </div>
+            <div class="ctrl-group">
+              <label for="coil-l2">Inductance L₂ <span id="coil-l2-val">2.0 H</span></label>
+              <input type="range" id="coil-l2" min="1" max="4" step="0.5" value="2" oninput="onCoilControl()">
+            </div>
+            <div class="ctrl-group">
+              <label for="coil-k">Couplage k <span id="coil-k-val">0.50</span></label>
+              <input type="range" id="coil-k" min="0" max="1" step="0.05" value="0.5" oninput="onCoilControl()">
+            </div>
+            <div class="ctrl-group">
+              <label for="coil-theta">Angle courants θ <span id="coil-theta-val">45°</span></label>
+              <input type="range" id="coil-theta" min="0" max="360" step="5" value="45" oninput="onCoilControl()">
+            </div>
+          </div>
+          <div class="sim-visuals">
+            <div class="sim-svg-panel" id="coil-svg-container" style="min-height: 220px;"></div>
+            <div class="sim-metrics">
+              <div class="sim-metric"><span>(i₁, i₂) unitaire</span><strong id="coil-m-curr">(0.71, 0.71)</strong></div>
+              <div class="sim-metric"><span>Mutuelle M</span><strong id="coil-m-m">1.00 H</strong></div>
+              <div class="sim-metric"><span>Énergie W(i₁,i₂)</span><strong id="coil-m-w">1.50 J</strong></div>
+              <div class="sim-metric"><span>Signature W</span><strong id="coil-m-sig">(2, 0) déf. pos.</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="page-footer">
+    <span>Sources : Fiche de Travaux Dirigés Algèbre L2 (EI–EEA–ELN), Corrigé officiel et Cours d’algèbre du Dr Paré — Université Aube Nouvelle (2026–2027).</span>
+    <span>Conçu pour Da David · Licence 2 EEA</span>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. STATE & CONSTANTS
+    // =========================================================================
+    const LEVEL_META = [
+      {
+        id: 0,
+        label: `Niveau 0 (CP1)`,
+        summary: `Mode actif : Niveau 0 (CP1) — Métaphores visuelles, zéro jargon, chaque signe et fraction détaillés`
+      },
+      {
+        id: 1,
+        label: `Étudiant débutant`,
+        summary: `Mode actif : Niveau 1 (Débutant) — Méthode claire pas à pas, définitions traduites simplement`
+      },
+      {
+        id: 2,
+        label: `Rédaction Examen L2`,
+        summary: `Mode actif : Niveau 2 (Examen L2) — Rédaction rigoureuse attendue par le correcteur`
+      },
+      {
+        id: 3,
+        label: `Ingénieur EEA`,
+        summary: `Mode actif : Niveau 3 (Ingénieur EEA) — Sens physique : modes, énergie, circuits et stabilité`
+      }
+    ];
+
+    let appState = {
+      level: 0,
+      stepsShown: { 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1 },
+      completed: {},
+      rcParams: { v10: 2, v20: 0, r: 1, c: 1, t: 0.55 },
+      coilParams: { l1: 2, l2: 2, k: 0.5, theta: 45 }
+    };
+
+    // =========================================================================
+    // 2. CURRICULUM DATA (ALL 8 EXERCISES VERIFIED AGAINST CORRIGE)
+    // =========================================================================
+    const EXERCISES = [
+      {
+        id: 1,
+        chap: `Chapitre 1 · Diagonalisation`,
+        title: `Exercice 1 — Diagonalisation 3×3 et puissances Aⁿ`,
+        subtitle: `Trouver les directions invariantes d’une matrice 3×3 sans développer brutalement ni traîner de fractions.`,
+        enonce: `On considère $A = \\begin{pmatrix} 2 & 0 & 4 \\\\ 3 & -4 & 12 \\\\ 1 & -2 & 5 \\end{pmatrix}$. 1) Calculer $P_A(\\lambda)$ et les valeurs propres. 2) Déterminer les sous-espaces propres. 3) Donner $P$ et $D$ telles que $A=PDP^{-1}$. 4) Calculer $P^{-1}$ et $A^n$ ($n \\ge 1$). 5) Vérifier pour $n=1$.`,
+        metaphorTitle: `Métaphore CP1 : Le manège à trois rails rigides`,
+        metaphorText: `Imaginez que la matrice A est une machine qui pousse des flèches dans l’espace 3D. En général, elle tord et tourne chaque flèche dans tous les sens. Mais il existe 3 « rails droits » secrets : toute flèche posée sur un rail reste alignée dessus, elle est seulement multipliée par un chiffre fixe (0, 1 ou 2). Trouver P et D, c’est simplement repérer ces 3 rails pour calculer A¹⁰⁰ en un clin d’œil !`,
+        metaphorSvg: `<svg width="230" height="135" viewBox="0 0 230 135" aria-hidden="true">
+          <line x1="25" y1="110" x2="205" y2="110" stroke="var(--outline-variant)" stroke-width="1"/>
+          <line x1="40" y1="120" x2="40" y2="15" stroke="var(--outline-variant)" stroke-width="1"/>
+          <line x1="40" y1="110" x2="185" y2="30" stroke="var(--data-1)" stroke-width="2" stroke-dasharray="4 3"/>
+          <line x1="40" y1="110" x2="115" y2="68" stroke="var(--data-2)" stroke-width="4"/>
+          <circle cx="115" cy="68" r="4" fill="var(--data-2)"/>
+          <line x1="40" y1="110" x2="170" y2="95" stroke="var(--data-3)" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="148" y="34" font-family="var(--font-label)" font-size="10" fill="var(--data-1)">rail λ=2 (×2)</text>
+          <text x="135" y="108" font-family="var(--font-label)" font-size="10" fill="var(--data-3)">rail λ=1 (×1)</text>
+          <text x="45" y="28" font-family="var(--font-label)" font-size="10" fill="var(--tertiary)">rail λ=0 (écrasé)</text>
+        </svg>`,
+        whyTrap: `Le piège n°1 en examen est de développer brutalement le déterminant 3×3 en un polynôme du 3ᵉ degré (-λ³ + 3λ² - 2λ), puis de devoir deviner les racines. Autre piège classique : prendre x = -2z et y = (3/2)z pour le vecteur propre, ce qui encombre P et P⁻¹ de fractions 3/2.`,
+        whyTip: `Astuce de survie : dès que vous voyez un facteur commun comme (2 - λ) apparaître dans deux morceaux du déterminant, NE DÉVELOPPEZ PAS ! Mettez-le en facteur tout de suite. Et pour supprimer les fractions d’un vecteur propre, multipliez tout le vecteur par le dénominateur (ici ×2).`,
+        steps: [
+          {
+            title: `Étape 1 — Poser la matrice (A - λI) et développer intelligemment`,
+            rule: `Développement selon la ligne 1 (car elle contient un 0)`,
+            math: `P_A(\\lambda) = \\begin{vmatrix} 2-\\lambda & 0 & 4 \\\\ 3 & -4-\\lambda & 12 \\\\ 1 & -2 & 5-\\lambda \\end{vmatrix} = (2-\\lambda)\\big((-4-\\lambda)(5-\\lambda)+24\\big) + 4\\big(-6 + (4+\\lambda)\\big)`,
+            explain: [
+              `Au CP1 : on enlève λ uniquement sur la diagonale principale (de haut-gauche à bas-droite). Ensuite on cache la ligne 1 et la colonne 1 pour garder le petit carré 2×2 : (-4-λ)(5-λ) moins (-2)×12. Attention aux deux signes moins : -(-24) devient +24 ! La case du milieu vaut 0, donc on la saute (cadeau !). La 3ᵉ case (+4) garde son signe + (+ - +).`,
+              `On choisit la ligne 1 car elle possède un zéro en position (1,2), ce qui évite un bloc de calcul. Pour chaque coefficient de la ligne 1, on multiplie par le cofacteur 2×2 correspondant avec les signes (+, -, +).`,
+              `Développement selon la première ligne : P_A(λ) = det(A - λI_3) = (2-λ)[(-4-λ)(5-λ)+24] + 4[-6+(4+λ)].`,
+              `En automatique, les racines de P_A(λ) sont les pôles (modes propres) du système linéaire associé à la matrice d’état A.`
+            ]
+          },
+          {
+            title: `Étape 2 — Astuce de factorisation (sans développer en degré 3 !)`,
+            rule: `Mise en facteur de (2 - λ)`,
+            math: `(-4-\\lambda)(5-\\lambda)+24 = \\lambda^2-\\lambda+4 \\quad\\text{et}\\quad 4(\\lambda-2) = -4(2-\\lambda) \\implies P_A(\\lambda) = (2-\\lambda)(\\lambda^2-\\lambda+4-4) = -\\lambda(\\lambda-1)(\\lambda-2)`,
+            explain: [
+              `Au CP1 : regardez le deuxième bloc : 4(-6 + 4 + λ) = 4(λ - 2). C’est presque (2 - λ), juste à l’envers ! Si on sort un signe « - », alors (λ - 2) devient -(2 - λ). Maintenant (2 - λ) est dans les deux wagons : on le met devant et le +4 et -4 s’annulent gentiment ! Il reste λ² - λ = λ(λ - 1).`,
+              `En factorisant par (2 - λ) avant tout développement complet, les constantes +4 et -4 se simplifient. On obtient directement les trois racines : λ₁ = 0, λ₂ = 1 et λ₃ = 2.`,
+              `On factorise par (2-λ) : P_A(λ) = (2-λ)(λ²-λ) = -λ(λ-1)(λ-2). Les valeurs propres de A sont distinctes : Sp(A) = {0, 1, 2}.`,
+              `Trois valeurs propres réelles distinctes : aucune oscillation (pas de partie imaginaire). Le mode λ=0 est un intégrateur/blocage, λ=1 maintient l’état, λ=2 amplifie.`
+            ]
+          },
+          {
+            title: `Étape 3 — Chercher les vecteurs propres SANS fractions`,
+            rule: `Résolution de (A - λI)X = 0 et mise à l’échelle entière`,
+            math: `\\begin{aligned}
+\\lambda=0 &: 2x+4z=0,\\; 3x-4y+12z=0 \\implies x=-2z,\\; y=\\tfrac{3}{2}z \\xrightarrow{z=2} v_1 = (-4, 3, 2) \\\\
+\\lambda=1 &: x+4z=0,\\; 3x-5y+12z=0 \\implies x=-4z,\\; y=0 \\xrightarrow{z=1} v_2 = (-4, 0, 1) \\\\
+\\lambda=2 &: 4z=0,\\; 3x-6y+12z=0 \\implies z=0,\\; x=2y \\xrightarrow{y=1} v_3 = (2, 1, 0)
+\\end{aligned}`,
+            explain: [
+              `Au CP1 : pour λ=0, la ligne 1 dit 2x + 4z = 0, donc x = -2z. On remplace x dans la ligne 2 : 3(-2z) - 4y + 12z = 0, soit 6z = 4y, donc y = (3/2)z. Beurk, une fraction /2 ! Comme tout multiple d’un vecteur propre reste sur le même rail, on choisit z = 2 pour tuer le /2 : x = -4, y = 3, z = 2. Zéro fraction !`,
+              `On résout (A - λᵢI)X = 0 pour chaque λᵢ. Pour éviter les coefficients fractionnaires dans P, on choisit judicieusement le paramètre libre (z=2 pour E₀, z=1 pour E₁, y=1 pour E₂).`,
+              `E₀ = Vect(v₁) avec v₁=(-4,3,2), E₁ = Vect(v₂) avec v₂=(-4,0,1), E₂ = Vect(v₃) avec v₃=(2,1,0). Chaque sous-espace propre est de dimension 1.`,
+              `Ces vecteurs v₁, v₂, v₃ représentent les directions physiques découplées dans l’espace d’état.`
+            ]
+          },
+          {
+            title: `Étape 4 — Justifier la diagonalisation et inverser P`,
+            rule: `Critère des valeurs propres distinctes + Comatrice`,
+            math: `P = \\begin{pmatrix} -4 & -4 & 2 \\\\ 3 & 0 & 1 \\\\ 2 & 1 & 0 \\end{pmatrix},\\; D = \\begin{pmatrix} 0 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 2 \\end{pmatrix},\\; \\det P = 2 \\neq 0 \\implies P^{-1} = \\frac{1}{2}\\begin{pmatrix} -1 & 2 & -4 \\\\ 2 & -4 & 10 \\\\ 3 & -4 & 12 \\end{pmatrix}`,
+            explain: [
+              `Au CP1 : on range nos 3 vecteurs debout en colonnes pour fabriquer P, et on écrit leurs scores (0, 1, 2) sur la diagonale de D DANS LE MÊME ORDRE. Pour trouver P⁻¹ sans se tromper, on vérifie d’abord det(P) = 2 (pas zéro, donc P est inversible !), puis on vérifie toujours à la main que ligne 1 de P × colonne 1 de P⁻¹ donne bien 1 : (-4)(-1)+(-4)(2)+2(3) = 4 - 8 + 6 = 2, divisé par 2 = 1 !`,
+              `A ∈ M₃(ℝ) possède 3 valeurs propres distinctes : son polynôme caractéristique est scindé à racines simples, donc A est diagonalisable. On inverse P par Gauss-Jordan ou par la transposée de la comatrice.`,
+              `P_A étant scindé à racines simples dans ℝ, ∑ dim E_{λᵢ} = 3 = n, donc A est diagonalisable et A = P D P⁻¹. Par la comatrice, P⁻¹ = (1/det P) · ᵗCom(P).`,
+              `La matrice P⁻¹ est la matrice de projection qui décompose n’importe quel état initial X₀ sur la base des 3 modes propres.`
+            ]
+          },
+          {
+            title: `Étape 5 — Calculer Aⁿ pour n ≥ 1 et vérifier pour n = 1`,
+            rule: `Aⁿ = P Dⁿ P⁻¹ et règle d’économie (colonne 1 de Dⁿ = 0)`,
+            math: `A^n = P \\begin{pmatrix} 0 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 2^n \\end{pmatrix} P^{-1} = \\begin{pmatrix} 3\\cdot 2^n - 4 & 8 - 2^{n+2} & 12\\cdot 2^n - 20 \\\\ 3\\cdot 2^{n-1} & -2^{n+1} & 3\\cdot 2^{n+1} \\\\ 1 & -2 & 5 \\end{pmatrix} \\quad (n \\ge 1)`,
+            explain: [
+              `Au CP1 : miracle ! Dans Dⁿ, le premier chiffre vaut 0ⁿ = 0 (pour n ≥ 1). Donc la colonne 1 de P et la ligne 1 de P⁻¹ sont multipliées par ZÉRO et disparaissent complètement du calcul ! On n’a plus qu’à additionner 1×(colonne 2 de P)×(ligne 2 de P⁻¹) et 2ⁿ×(colonne 3 de P)×(ligne 3 de P⁻¹). Test pour n=1 : en haut à gauche, 3×2¹ - 4 = 2. En bas à droite : 5. On retrouve exactement A !`,
+              `Seules les colonnes 2 et 3 de P et les lignes 2 et 3 de P⁻¹ interviennent car 0ⁿ = 0 pour n ≥ 1. On regroupe les puissances de 2 (2·2ⁿ = 2ⁿ⁺¹) et on vérifie impérativement que n=1 redonne A.`,
+              `Pour n ≥ 1, Dⁿ = diag(0, 1, 2ⁿ), d’où Aⁿ = P Dⁿ P⁻¹. La vérification en n=1 donne (2, 0, 4 ; 3, -4, 12 ; 1, -2, 5) = A, validant P⁻¹ et le produit.`,
+              `Pour n grand, le mode propre dominant est λ₃ = 2 (croissance en 2ⁿ), le mode λ₂ = 1 est stationnaire et le mode λ₁ = 0 s’éteint dès le premier pas.`
+            ]
+          }
+        ]
+      },
+      {
+        id: 2,
+        chap: `Chapitre 1 · Systèmes dynamiques & différentiels`,
+        title: `Exercice 2 — Suite récurrente (Partie A) & Système différentiel (Partie B)`,
+        subtitle: `Transformer une suite à 2 pas en matrice 2×2, puis découpler deux équations différentielles liées.`,
+        enonce: `<strong>Partie A :</strong> $u_0=0, u_1=3, u_{n+2}=u_{n+1}+2u_n$. Poser $X_n=\\begin{pmatrix}u_n\\\\u_{n+1}\\end{pmatrix}$, trouver $B$ telle que $X_{n+1}=BX_n$, diagonaliser $B$ et exprimer $u_n$.<br><strong>Partie B :</strong> Résoudre $\\begin{cases}x'(t)=4x(t)-2y(t)\\\\y'(t)=x(t)+y(t)\\end{cases}$ avec $x(0)=3, y(0)=2$.`,
+        metaphorTitle: `Métaphore CP1 : Le duo d’engrenages et les deux tuyaux séparés`,
+        metaphorText: `Dans la Partie B, x et y sont deux réservoirs reliés par des tuyaux : quand x monte, il remplit y, mais y freine x ! Impossible de calculer x(t) tout seul. Diagonaliser C, c’est changer de lunettes pour voir deux tuyaux fictifs y₁ et y₂ complètement indépendants : chacun vit sa vie en e²ᵗ et e³ᵗ, puis on recombine à la fin.`,
+        metaphorSvg: `<svg width="230" height="135" viewBox="0 0 230 135" aria-hidden="true">
+          <rect x="18" y="30" width="52" height="75" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="2"/>
+          <rect x="160" y="30" width="52" height="75" fill="var(--surface-container)" stroke="var(--data-2)" stroke-width="2"/>
+          <path d="M 70 50 L 154 50" stroke="var(--secondary)" stroke-width="2"/>
+          <polygon points="154,46 160,50 154,54" fill="var(--secondary)"/>
+          <path d="M 160 85 L 76 85" stroke="var(--data-4)" stroke-width="2"/>
+          <polygon points="76,81 70,85 76,89" fill="var(--data-4)"/>
+          <text x="36" y="72" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--secondary)">x</text>
+          <text x="178" y="72" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--data-2)">y</text>
+          <text x="82" y="42" font-family="var(--font-label)" font-size="9" fill="var(--secondary)">+x remplit y</text>
+          <text x="82" y="100" font-family="var(--font-label)" font-size="9" fill="var(--data-4)">-2y freine x</text>
+        </svg>`,
+        whyTrap: `Dans X_{n+1} = B X_n, l’erreur classique est d’inverser les deux lignes de B : la ligne 1 doit fabriquer u_{n+1} (donc 0·u_n + 1·u_{n+1}) et la ligne 2 doit fabriquer u_{n+2} (donc 2·u_n + 1·u_{n+1}). En Partie B, ne pas oublier les conditions initiales pour trouver α et β.`,
+        whyTip: `Toujours tester votre formule finale sur u₀, u₁, u₂ (Partie A) et dériver x(t), y(t) pour vérifier que x' = 4x - 2y (Partie B). Si ça colle, vous avez 20/20 garanti à cette question.`,
+        steps: [
+          {
+            title: `Partie A.1 — Mettre la suite en vecteur colonne X_{n+1} = B X_n`,
+            rule: `Écriture matricielle d’une récurrence d’ordre 2`,
+            math: `X_{n+1} = \\begin{pmatrix} u_{n+1} \\\\ u_{n+2} \\end{pmatrix} = \\begin{pmatrix} 0\\cdot u_n + 1\\cdot u_{n+1} \\\\ 2\\cdot u_n + 1\\cdot u_{n+1} \\end{pmatrix} = \\underbrace{\\begin{pmatrix} 0 & 1 \\\\ 2 & 1 \\end{pmatrix}}_{B} \\begin{pmatrix} u_n \\\\ u_{n+1} \\end{pmatrix}`,
+            explain: [
+              `Au CP1 : X_{n+1}, c’est juste la boîte de l’étape suivante : en haut on veut u_{n+1}, en bas on veut u_{n+2}. Pour fabriquer u_{n+1} à partir de (u_n, u_{n+1}), on prend 0 fois u_n et 1 fois u_{n+1} → ligne 1 = (0, 1). Pour fabriquer u_{n+2} = 2u_n + u_{n+1}, on prend 2 fois u_n et 1 fois u_{n+1} → ligne 2 = (2, 1).`,
+              `On traduit les deux relations u_{n+1} = u_{n+1} et u_{n+2} = 2u_n + u_{n+1} sous forme de produit matrice-vecteur X_{n+1} = B X_n.`,
+              `La récurrence linéaire d’ordre 2 équivaut à X_{n+1} = B X_n avec B = (0, 1 ; 2, 1) et X₀ = (0, 3)ᵀ.`,
+              `C’est l’équivalent discret d’une représentation d’état d’ordre 2 (filtre numérique IIR à deux retards).`
+            ]
+          },
+          {
+            title: `Partie A.2 — Diagonaliser B et trouver la formule directe de uₙ`,
+            rule: `Xₙ = Bⁿ X₀ = Q Dⁿ Q⁻¹ X₀`,
+            math: `P_B(\\lambda) = \\lambda^2-\\lambda-2 = (\\lambda-2)(\\lambda+1) \\implies Q=\\begin{pmatrix}1&1\\\\2&-1\\end{pmatrix},\\; Q^{-1}X_0 = \\frac{1}{3}\\begin{pmatrix}1&1\\\\2&-1\\end{pmatrix}\\begin{pmatrix}0\\\\3\\end{pmatrix} = \\begin{pmatrix}1\\\\-1\\end{pmatrix} \\implies u_n = 2^n - (-1)^n`,
+            explain: [
+              `Au CP1 : pour une matrice 2×2, P_B(λ) = λ² - (somme diagonale)λ + déterminant = λ² - 1λ + (0 - 2) = λ² - λ - 2. On trouve λ=2 (vecteur (1,2)) et λ=-1 (vecteur (1,-1)). Au lieu de calculer tout Bⁿ, on calcule d’abord Q⁻¹X₀ = (1, -1) : c’est bien plus rapide ! Il ne reste plus qu’à lire la ligne du haut : uₙ = 1·2ⁿ + (-1)·(-1)ⁿ = 2ⁿ - (-1)ⁿ. Vérif : u₀ = 1-1 = 0, u₁ = 2-(-1) = 3, u₂ = 4-1 = 3. Juste !`,
+              `On calcule Q⁻¹X₀ puis on applique Dⁿ = diag(2ⁿ, (-1)ⁿ). Cela donne directement Xₙ = 2ⁿ(1,2)ᵀ - (-1)ⁿ(1,-1)ᵀ, donc uₙ = 2ⁿ - (-1)ⁿ.`,
+              `P_B(λ) = (λ-2)(λ+1). Avec Q = (1, 1 ; 2, -1), Xₙ = Q diag(2ⁿ, (-1)ⁿ) Q⁻¹ X₀, soit uₙ = 2ⁿ - (-1)ⁿ pour tout n ∈ ℕ.`,
+              `La valeur propre λ=2 > 1 rend la suite divergente (instable), tandis que (-1)ⁿ introduit une oscillation alternée à la fréquence de Nyquist.`
+            ]
+          },
+          {
+            title: `Partie B.1 — Diagonaliser la matrice C du système différentiel`,
+            rule: `X' = C X avec P_C(λ) = λ² - tr(C)λ + det(C)`,
+            math: `C = \\begin{pmatrix} 4 & -2 \\\\ 1 & 1 \\end{pmatrix},\\quad P_C(\\lambda) = \\lambda^2 - 5\\lambda + 6 = (\\lambda-2)(\\lambda-3) \\implies w_1 = \\begin{pmatrix}1\\\\1\\end{pmatrix},\\; w_2 = \\begin{pmatrix}2\\\\1\\end{pmatrix}`,
+            explain: [
+              `Au CP1 : la trace vaut 4 + 1 = 5. Le déterminant vaut 4×1 - (-2)×1 = 4 + 2 = 6. Donc λ² - 5λ + 6 = 0. Deux nombres dont la somme fait 5 et le produit 6 ? 2 et 3 ! Pour λ=2 : (4-2)x - 2y = 0 donne 2x = 2y, soit x=y → w₁=(1,1). Pour λ=3 : (4-3)x - 2y = 0 donne x = 2y → w₂=(2,1).`,
+              `On écrit X' = C X, on cherche les valeurs propres de C (2 et 3), puis un vecteur propre pour chacune : w₁=(1,1) et w₂=(2,1).`,
+              `P_C(λ) = (λ-2)(λ-3). E₂ = Vect((1,1)ᵀ), E₃ = Vect((2,1)ᵀ). En posant R = (w₁ w₂), on a C = R diag(2,3) R⁻¹.`,
+              `Les deux valeurs propres sont positives (+2 et +3) : en automatique, ce système est exponentiellement instable.`
+            ]
+          },
+          {
+            title: `Partie B.2 — Découpler Y' = D Y et appliquer X(0) = (3, 2)`,
+            rule: `Changement d’inconnue X = R Y`,
+            math: `Y' = \\begin{pmatrix}2&0\\\\0&3\\end{pmatrix}Y \\implies X(t)=\\alpha e^{2t}\\begin{pmatrix}1\\\\1\\end{pmatrix}+\\beta e^{3t}\\begin{pmatrix}2\\\\1\\end{pmatrix} \\xrightarrow{t=0} \\begin{cases}\\alpha+2\\beta=3\\\\\\alpha+\\beta=2\\end{cases} \\implies \\alpha=\\beta=1 \\implies \\begin{cases}x(t)=e^{2t}+2e^{3t}\\\\y(t)=e^{2t}+e^{3t}\\end{cases}`,
+            explain: [
+              `Au CP1 : dans les nouvelles lunettes Y, chaque ligne est toute seule : y₁' = 2y₁ donc y₁(t) = α e²ᵗ, et y₂' = 3y₂ donc y₂(t) = β e³ᵗ. On revient aux vrais x et y via X = α e²ᵗ(1,1) + β e³ᵗ(2,1). À t=0, e⁰ = 1, donc α + 2β = 3 et α + β = 2. En soustrayant les deux lignes : β = 1, puis α = 1 !`,
+              `Le changement de variable X = R Y découple le système en deux équations différentielles scalaires du 1er ordre. On identifie α et β grâce aux conditions initiales.`,
+              `Avec X(0) = (3,2)ᵀ, on obtient α = β = 1, d’où x(t) = e²ᵗ + 2e³ᵗ et y(t) = e²ᵗ + e³ᵗ. Vérification : 4x - 2y = 2e²ᵗ + 6e³ᵗ = x'(t).`,
+              `Superposition de deux modes exponentiels purs sans couplage croisé dans la base modale.`
+            ]
+          }
+        ]
+      },
+      {
+        id: 3,
+        chap: `Chapitre 2 · Formes bilinéaires sur les polynômes`,
+        title: `Exercice 3 — Forme bilinéaire sur ℝ₂[X], noyau et orthogonalité`,
+        subtitle: `Passer d’une formule sur des polynômes à une matrice 3×3, débusquer les « vecteurs invisibles » du noyau et réduire par Gauss.`,
+        enonce: `Sur $E=\\mathbb{R}_2[X]$, on pose $b(P,Q)=P(0)Q(1)+P(1)Q(0)$. 1) Montrer que $b$ est bilinéaire symétrique. 2) Matrice $M$ dans $(1,X,X^2)$. 3) Rang, dégénérescence et $\\ker b$. 4) Réduire $q(P)$ par Gauss et signature. 5) Déterminer $\\{1\\}^\\perp$.`,
+        metaphorTitle: `Métaphore CP1 : Le capteur qui ne regarde qu’à 0 et à 1`,
+        metaphorText: `Imaginez un contrôleur qui mesure un polynôme P uniquement en deux endroits : au départ (t=0) et à l’arrivée (t=1). Tout polynôme qui vaut 0 aux deux bornes (comme X - X², qui fait une arche entre 0 et 1) est totalement INVISIBLE pour ce capteur : c’est le noyau !`,
+        metaphorSvg: `<svg width="230" height="135" viewBox="0 0 230 135" aria-hidden="true">
+          <line x1="25" y1="100" x2="205" y2="100" stroke="var(--outline-variant)" stroke-width="1"/>
+          <circle cx="65" cy="100" r="4" fill="var(--secondary)"/>
+          <circle cx="165" cy="100" r="4" fill="var(--secondary)"/>
+          <path d="M 65 100 Q 115 20 165 100" fill="none" stroke="var(--data-4)" stroke-width="2.5"/>
+          <text x="58" y="118" font-family="var(--font-label)" font-size="10" fill="var(--secondary)">t=0</text>
+          <text x="158" y="118" font-family="var(--font-label)" font-size="10" fill="var(--secondary)">t=1</text>
+          <text x="72" y="45" font-family="var(--font-label)" font-size="10" fill="var(--data-4)">P(t)=X-X² ∈ ker b</text>
+        </svg>`,
+        whyTrap: `Attention à l’ordre dans la matrice M : m_{ij} = b(e_i, e_j). Pour la base (1, X, X²), e₁=1 vaut (1 en 0, 1 en 1), alors que e₂=X et e₃=X² valent tous les deux (0 en 0, 1 en 1). Donc les colonnes 2 et 3 sont identiques !`,
+        whyTip: `Dans q(P) = 2a² + 2ab + 2ac, ne traitez pas b et c séparément ! Regroupez tout ce qui touche « a » d’un coup : 2a² + 2a(b+c) = 2[a + (b+c)/2]² - (1/2)(b+c)². En un seul carré, le travail est fini !`,
+        steps: [
+          {
+            title: `Étape 1 — Bilinéarité et symétrie`,
+            rule: `Linéarité de l’évaluation P ↦ P(a) + échange P ↔ Q`,
+            math: `b(Q,P) = Q(0)P(1)+Q(1)P(0) = P(0)Q(1)+P(1)Q(0) = b(P,Q)`,
+            explain: [
+              `Au CP1 : si on additionne deux polynômes P₁+P₂, la valeur en 0 est juste la somme de leurs valeurs en 0. Donc b respecte les additions et les multiplications par un nombre, à gauche (en P) comme à droite (en Q). Et si on échange P et Q, on échange juste les deux paquets d’une addition : ça donne pareil !`,
+              `L’évaluation en un point étant linéaire, P ↦ b(P,Q) est linéaire à Q fixé, et réciproquement. La symétrie est immédiate par commutativité de l’addition.`,
+              `b est bilinéaire par linéarité des formes linéaires d’évaluation δ₀ et δ₁, et symétrique car b(Q,P) = b(P,Q).`,
+              `C’est une forme d’interaction entre les valeurs aux bornes d’un intervalle [0,1].`
+            ]
+          },
+          {
+            title: `Étape 2 — Matrice M dans la base canonique (1, X, X²)`,
+            rule: `Tableau des valeurs b(eᵢ, eⱼ)`,
+            math: `e_1=1 \\mapsto (1,1),\\; e_2=X \\mapsto (0,1),\\; e_3=X^2 \\mapsto (0,1) \\implies M = \\begin{pmatrix} 2 & 1 & 1 \\\\ 1 & 0 & 0 \\\\ 1 & 0 & 0 \\end{pmatrix}`,
+            explain: [
+              `Au CP1 : pour remplir la case (ligne 1, colonne 1), on calcule b(1, 1) = 1×1 + 1×1 = 2. Pour b(1, X) : 1 vaut 1 partout, X vaut 0 en 0 et 1 en 1 → 1×1 + 1×0 = 1. Pour b(X, X) : 0×1 + 1×0 = 0 ! Même chose avec X², qui vaut aussi 0 en 0 et 1 en 1.`,
+              `On évalue chaque vecteur de base en 0 et en 1 pour calculer tous les produits b(Xⁱ, Xʲ) pour 0 ≤ i, j ≤ 2.`,
+              `La matrice associée dans la base (1, X, X²) est M = (2,1,1 ; 1,0,0 ; 1,0,0), bien symétrique.`,
+              `On remarque immédiatement deux colonnes identiques (X et X² ont la même empreinte aux bornes 0 et 1).`
+            ]
+          },
+          {
+            title: `Étape 3 — Rang, dégénérescence et noyau ker(b)`,
+            rule: `MX = 0 et théorème du rang`,
+            math: `\\operatorname{rg} b = 2 < 3 \\text{ (dégénérée)},\\quad MX=0 \\iff \\begin{cases}2a+b+c=0\\\\a=0\\end{cases} \\iff a=0, c=-b \\implies \\ker b = \\operatorname{Vect}(X-X^2)`,
+            explain: [
+              `Au CP1 : les colonnes 2 et 3 sont jumeaux parfaits, donc elles ne comptent que pour une seule direction, tandis que la colonne 1 est différente : il n’y a que 2 colonnes indépendantes sur 3 ! Quand le rang (2) est plus petit que la dimension (3), la forme est « dégénérée » : elle a un angle mort. Cet angle mort, c’est a=0 et b+c=0, donc P = b(X - X²).`,
+              `Les colonnes 2 et 3 étant égales et les colonnes 1 et 2 libres, rg(M) = 2 < 3 : b est dégénérée. La résolution de MX = 0 donne le noyau de dimension 1.`,
+              `rg b = 2 < dim ℝ₂[X], donc b est dégénérée. ker b = Vect(X - X²) = {P ∈ ℝ₂[X] : P(0) = P(1) = 0}.`,
+              `Physiquement, la mesure aux bornes ne permet pas d’observer les modes internes qui s’annulent en t=0 et t=1 (mode inobservable).`
+            ]
+          },
+          {
+            title: `Étape 4 — Forme quadratique q(P) et réduction de Gauss`,
+            rule: `q(P) = b(P, P) et complétion du carré en a`,
+            math: `q(P) = 2a(a+b+c) = 2a^2+2ab+2ac = 2\\left(a+\\frac{b+c}{2}\\right)^2 - \\frac{1}{2}(b+c)^2 \\implies \\text{sig}(q)=(1,1),\\; \\operatorname{rg}(q)=2`,
+            explain: [
+              `Au CP1 : on pose Q = P dans la formule : q(P) = 2 P(0) P(1). Or P(0) = a, et P(1) = a+b+c. Donc q(P) = 2a² + 2a(b+c). On met 2 devant : 2[a² + a(b+c)]. Quel carré commence par a² + a(b+c) ? C’est [a + (b+c)/2]², qui donne en trop [(b+c)/2]² = (b+c)²/4. On retire ce morceau en trop (multiplié par le 2 devant, ça fait -1/2 (b+c)²). Un carré +, un carré - : signature (1, 1) !`,
+              `On écrit q(P) = 2a² + 2a(b+c), on complète le carré par rapport à la variable a, et les deux formes linéaires a+(b+c)/2 et b+c sont indépendantes.`,
+              `Les formes linéaires ℓ₁ = a + (b+c)/2 et ℓ₂ = b+c étant libres, la signature de q est (1, 1) et son rang vaut 1 + 1 = 2 (cohérent avec rg b = 2).`,
+              `La présence d’un signe + et d’un signe - indique une forme hyperbolique (indéfinie), non utilisable comme énergie ou norme.`
+            ]
+          },
+          {
+            title: `Étape 5 — Orthogonal du polynôme constant 1`,
+            rule: `{1}⊥ = {Q ∈ E : b(1, Q) = 0}`,
+            math: `b(1, Q) = Q(0)+Q(1) = 2a+b+c = 0 \\implies \\{1\\}^\\perp = \\operatorname{Vect}(1-2X,\\; X-X^2)`,
+            explain: [
+              `Au CP1 : être orthogonal à 1, ça veut dire b(1, Q) = 0. Comme 1 vaut toujours 1, b(1, Q) = 1·Q(1) + 1·Q(0) = Q(0) + Q(1) = a + (a+b+c) = 2a + b + c = 0. On cherche deux polynômes qui vérifient ça : si a=1, c=0 → 2+b=0 → b=-2 (c’est 1-2X). Si a=0 → b+c=0 → b=1, c=-1 (c’est X-X²).`,
+              `On traduit b(1, Q) = 0 en équation linéaire 2a + b + c = 0, qui définit un plan (dimension 2) dans ℝ₂[X].`,
+              `{1}⊥ = {Q : 2a+b+c=0} = Vect(1-2X, X-X²). Comme q(1) = 2 ≠ 0, on a E = Vect(1) ⊕ {1}⊥.`,
+              `Condition moyenne nulle aux bornes : Q(0) + Q(1) = 0.`
+            ]
+          }
+        ]
+      },
+      {
+        id: 4,
+        chap: `Chapitre 2 · Réduction de Gauss & paramètre`,
+        title: `Exercice 4 — Réduction de Gauss en puzzle carré & forme à paramètre a`,
+        subtitle: `Compléter les carrés pas à pas, puis trouver la plage de valeurs de « a » où l’énergie qₐ reste toujours positive.`,
+        enonce: `1) $q_1(x,y,z)=x^2+3y^2+4z^2+2xy-4yz$ : matrice, forme polaire, Gauss, signature, définie positivité. 2) $q_a(x,y,z)=x^2+y^2+z^2+2a(xy+yz+zx)$ : matrice, Gauss ($a\\neq\\pm 1$), condition de définie positivité, cas limites $a=1$ et $a=-1/2$.`,
+        metaphorTitle: `Métaphore CP1 : Le puzzle du carré géométrique`,
+        metaphorText: `Compléter un carré comme x² + 2xy, c’est fabriquer un vrai carré de côté (x + y). Mais ce carré de côté (x + y) contient x² + 2xy + y². Il y a un petit carré y² en trop en bas à droite : il faut donc immédiatement retrancher -y² pour garder l’égalité exacte !`,
+        metaphorSvg: `<svg width="230" height="135" viewBox="0 0 230 135" aria-hidden="true">
+          <rect x="40" y="15" width="60" height="60" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+          <rect x="100" y="15" width="35" height="60" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="1.5"/>
+          <rect x="40" y="75" width="60" height="35" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="1.5"/>
+          <rect x="100" y="75" width="35" height="35" fill="var(--error)" opacity="0.25" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <text x="62" y="50" font-family="var(--font-label)" font-size="11" font-weight="700">x²</text>
+          <text x="108" y="50" font-family="var(--font-label)" font-size="10">xy</text>
+          <text x="62" y="96" font-family="var(--font-label)" font-size="10">xy</text>
+          <text x="145" y="96" font-family="var(--font-label)" font-size="10" fill="var(--error)">+y² en trop → -y²</text>
+        </svg>`,
+        whyTrap: `Le grand piège dans qₐ(x,y,z) : oublier de vérifier les cas a = 1 et a = -1 séparément après avoir divisé par (1 - a²), ou croire que 1 - a² > 0 suffit sans vérifier le dernier coefficient (1-a)(1+2a)/(1+a) > 0.`,
+        whyTip: `Règle d’or de Gauss : on regroupe TOUS les termes contenant x d’abord (pour qu’il n’y ait plus aucun x ailleurs), puis TOUS les termes contenant y dans ce qui reste, et z finit tout seul.`,
+        steps: [
+          {
+            title: `Étape 1 — Matrice et forme polaire de q₁`,
+            rule: `Diagonale intacte, termes croisés divisés par 2`,
+            math: `\\operatorname{Mat}(q_1) = \\begin{pmatrix}1&1&0\\\\1&3&-2\\\\0&-2&4\\end{pmatrix},\\quad \\varphi_1(u,u') = xx'+3yy'+4zz'+(xy'+x'y)-2(yz'+y'z)`,
+            explain: [
+              `Au CP1 : pour écrire la matrice d’un polynôme carré, on met les chiffres devant x², y², z² sur la diagonale (1, 3, 4). Pour les mélanges (+2xy et -4yz), on coupe le chiffre en DEUX parts égales : +1 en haut-droite et +1 en bas-gauche pour xy ; -2 et -2 pour yz ; et 0 pour xz car il n’y a pas de terme xz !`,
+              `On place les coefficients des carrés sur la diagonale et la moitié des coefficients des termes rectangles hors diagonale. La forme polaire s’obtient par dédoublement des termes.`,
+              `Mat(q₁) = (1,1,0 ; 1,3,-2 ; 0,-2,4), forme polaire φ₁(u,u') = xx'+3yy'+4zz'+(xy'+x'y)-2(yz'+y'z).`,
+              `La symétrie de Mat(q₁) garantit des valeurs propres réelles (théorème spectral).`
+            ]
+          },
+          {
+            title: `Étape 2 — Réduction de Gauss de q₁`,
+            rule: `Élimination successive de x puis de y`,
+            math: `q_1 = (x+y)^2 - y^2 + 3y^2 - 4yz + 4z^2 = (x+y)^2 + 2(y^2 - 2yz) + 4z^2 = (x+y)^2 + 2(y-z)^2 + 2z^2`,
+            explain: [
+              `Au CP1 : on ramasse tout ce qui contient x : c’est x² + 2xy. On le transforme en (x+y)² - y². Maintenant les y² se regroupent : -y² + 3y² = 2y². Il reste 2y² - 4yz + 4z². On sort le 2 devant les y : 2(y² - 2yz) = 2[(y-z)² - z²] = 2(y-z)² - 2z². Enfin -2z² + 4z² = +2z². Résultat : 3 carrés positifs (+1, +2, +2) !`,
+              `En complétant d’abord en x puis en y, on obtient 3 carrés de formes linéaires indépendantes (système triangulaire), tous affectés de coefficients strictement positifs.`,
+              `q₁ = (x+y)² + 2(y-z)² + 2z². Rang 3, signature (3, 0). Somme de 3 carrés indépendants à coefficients > 0 : q₁ est définie positive.`,
+              `Une signature (3,0) signifie que q₁ représente une vraie énergie ou norme euclidienne (toujours positive, nulle uniquement au repos).`
+            ]
+          },
+          {
+            title: `Étape 3 — Réduction de qₐ pour a ≠ ±1`,
+            rule: `Complétion paramétrique en x puis en y`,
+            math: `q_a = \\big(x+a(y+z)\\big)^2 + (1-a^2)\\left(y+\\frac{a}{1+a}z\\right)^2 + \\frac{(1-a)(1+2a)}{1+a}z^2`,
+            explain: [
+              `Au CP1 : on fait pareil avec le paramètre « a » ! Les termes avec x sont x² + 2ax(y+z). Le carré est [x + a(y+z)]² et on enlève a²(y+z)². Dans ce qui reste, on a (1-a²)y² + 2a(1-a)yz + (1-a²)z². Comme 1-a² = (1-a)(1+a), quand on divise 2a(1-a) par (1-a)(1+a), le (1-a) se simplifie en haut et en bas ! Il reste 2a/(1+a). En finissant le carré en y, le morceau en z² vaut (1-a²)[1 - a²/(1+a)²] = (1-a)(1+2a)/(1+a).`,
+              `On factorise d’abord x, puis on utilise l’identité 1 - a² = (1-a)(1+a) pour simplifier le terme croisé yz avant de compléter le carré en y.`,
+              `Pour a ≠ ±1, la décomposition en 3 carrés indépendants fait apparaître les coefficients 1, (1-a²) et (1-a)(1+2a)/(1+a).`,
+              `En physique des matériaux ou couplage mutuel symétrique (3 bobines couplées par a), cette forme donne les conditions de stabilité énergétique.`
+            ]
+          },
+          {
+            title: `Étape 4 — Condition de définie positivité et cas limites a=1, a=-1/2`,
+            rule: `Tous les coefficients > 0 ⇔ -1/2 < a < 1`,
+            math: `\\begin{cases}1-a^2 > 0 \\iff -1 < a < 1 \\\\ 1+2a > 0 \\iff a > -\\tfrac{1}{2}\\end{cases} \\implies q_a \\text{ déf. pos. } \\iff -\\frac{1}{2} < a < 1`,
+            explain: [
+              `Au CP1 : pour que qₐ soit toujours positif (jamais nul sauf à (0,0,0)), les 3 nombres devant les carrés doivent être strictement plus grands que 0. Le 1er est 1 (>0). Le 2ᵉ est 1-a² > 0, donc a est coincé entre -1 et +1. Sur cette plage, (1-a) et (1+a) sont tous les deux positifs ! Il ne reste plus qu’à exiger 1+2a > 0, donc a > -1/2. En a=1 : q₁ = (x+y+z)², rang 1, sig (1,0). En a=-1/2 : le dernier carré disparaît ! q_{-1/2} = (x-(y+z)/2)² + (3/4)(y-z)², rang 2, sig (2,0).`,
+              `La condition 1-a² > 0 impose -1 < a < 1, ce qui rend (1-a)/(1+a) > 0. Le signe du 3ᵉ carré ne dépend alors plus que de 1+2a > 0, soit a > -1/2.`,
+              `qₐ est définie positive ⇔ -1/2 < a < 1 (contrôle : valeurs propres 1+2a et 1-a double). Pour a=1 : rang 1, sig (1,0). Pour a=-1/2 : rang 2, sig (2,0) (positive non définie, q(1,1,1)=0).`,
+              `Au seuil a = -1/2, un mode de déformation à énergie nulle apparaît selon l’axe (1,1,1) ; au seuil a = 1, deux directions s’effondrent.`
+            ]
+          }
+        ]
+      },
+      {
+        id: 5,
+        chap: `Chapitre 3 · Espaces euclidiens`,
+        title: `Exercice 5 — Produit scalaire non usuel & rabotage de Gram-Schmidt`,
+        subtitle: `Vérifier qu’une formule tordue définit bien un produit scalaire, puis raboter (e₁, e₂, e₃) à angle droit.`,
+        enonce: `Sur $\\mathbb{R}^3$, on pose $\\langle x,y\\rangle = x_1y_1+2x_2y_2+3x_3y_3+x_1y_2+x_2y_1+x_2y_3+x_3y_2$. 1) Matrice $G$. 2) Prouver que c’est un produit scalaire via Gauss. 3) Orthonormaliser $(e_1,e_2,e_3)$ par Gram-Schmidt. 4) Orthogonal de $\\operatorname{Vect}(e_1)$. 5) Calculer $\\|e_3\\|$ et l’angle $\\widehat{(e_1,e_2)}$.`,
+        metaphorTitle: `Métaphore CP1 : Raboter des planches de bois à 90° exact`,
+        metaphorText: `Dans ce monde tordu, e₁=(1,0,0) et e₂=(0,1,0) ne sont PAS à 90° (leur produit scalaire vaut 1, pas 0 !). Gram-Schmidt consiste à garder la planche u₁ = e₁ intacte, puis à raboter sur e₂ la petite partie qui penche sur u₁, et enfin à lui couper la longueur pour qu’elle mesure exactement 1 mètre !`,
+        metaphorSvg: `<svg width="230" height="135" viewBox="0 0 230 135" aria-hidden="true">
+          <line x1="35" y1="105" x2="185" y2="105" stroke="var(--data-1)" stroke-width="3"/>
+          <line x1="35" y1="105" x2="115" y2="30" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="4 3"/>
+          <line x1="35" y1="105" x2="35" y2="30" stroke="var(--data-3)" stroke-width="3"/>
+          <line x1="115" y1="30" x2="35" y2="30" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <text x="155" y="122" font-family="var(--font-label)" font-size="11" fill="var(--data-1)">u₁ = e₁</text>
+          <text x="120" y="34" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">e₂ (penché)</text>
+          <text x="42" y="25" font-family="var(--font-label)" font-size="10" fill="var(--data-3)">u₂ (raboté 90°)</text>
+        </svg>`,
+        whyTrap: `Piège mortel de l’exercice : utiliser le produit scalaire habituel x₁y₁+x₂y₂+x₃y₃ au lieu du produit scalaire ⟨x,y⟩ = ᵗx G y de l’énoncé ! Pour ce produit scalaire spécial, ||e₂|| ne vaut pas 1 mais √2, et ||e₃|| vaut √3.`,
+        whyTip: `Utilisez toujours la matrice G pour lire les produits scalaires des vecteurs de base sans refaire le calcul : ⟨eᵢ, eⱼ⟩ est tout simplement le coefficient Gᵢⱼ à la ligne i, colonne j !`,
+        steps: [
+          {
+            title: `Étape 1 — Matrice de Gram G et preuve du produit scalaire`,
+            rule: `Forme bilinéaire symétrique + Gauss de signature (3, 0)`,
+            math: `G = \\begin{pmatrix}1&1&0\\\\1&2&1\\\\0&1&3\\end{pmatrix},\\quad q(x) = (x_1+x_2)^2 + (x_2+x_3)^2 + 2x_3^2`,
+            explain: [
+              `Au CP1 : dans l’expression, 2x₂² donne 2 sur la diagonale, et x₁y₂ + x₂y₁ donne 1 en (1,2) et 1 en (2,1). Pour prouver que c’est un vrai produit scalaire, on casse 2x₂² en x₂² + x₂² et 3x₃² en x₃² + 2x₃² ! Magie : (x₁² + 2x₁x₂ + x₂²) + (x₂² + 2x₂x₃ + x₃²) + 2x₃² = (x₁+x₂)² + (x₂+x₃)² + 2x₃². Trois carrés positifs : si q(x)=0, alors x₃=0, donc x₂=0, donc x₁=0 !`,
+              `G est symétrique. Sa forme quadratique associée se décompose en 3 carrés indépendants à coefficients positifs (signature (3,0)) : elle est définie positive.`,
+              `⟨·,·⟩ est bilinéaire symétrique (ᵗG = G) et q(x) = (x₁+x₂)²+(x₂+x₃)²+2x₃² ≥ 0, nul ssi x=0 : c’est un produit scalaire sur ℝ³.`,
+              `La matrice G est une matrice de Gram (définie positive), analogue à une matrice d’inertie ou d’inductance 3×3.`
+            ]
+          },
+          {
+            title: `Étape 2 — Gram-Schmidt : construire u₁ et u₂`,
+            rule: `u₁ = e₁/||e₁|| puis v₂ = e₂ - ⟨e₂, u₁⟩u₁`,
+            math: `\\|e_1\\|^2 = G_{11}=1 \\implies u_1 = (1,0,0) \\;;\\quad \\langle e_2, u_1\\rangle = G_{21}=1 \\implies v_2 = e_2 - u_1 = (-1,1,0),\\; \\|v_2\\|^2=1 \\implies u_2=(-1,1,0)`,
+            explain: [
+              `Au CP1 : pour u₁, la longueur de e₁ au carré est G₁₁ = 1, donc ||e₁|| = 1 : u₁ = e₁ = (1,0,0). Ensuite on regarde combien e₂ penche sur u₁ : c’est G₂₁ = 1. On enlève 1 fois u₁ à e₂ : v₂ = (0,1,0) - (1,0,0) = (-1,1,0). Quelle est sa longueur dans notre monde tordu ? On met (-1, 1, 0) dans q(x) : (-1+1)² + (1+0)² + 0 = 1 ! Il mesure déjà 1, donc u₂ = (-1,1,0).`,
+              `On normalise e₁, puis on soustrait à e₂ sa projection orthogonale sur u₁ et on calcule la norme de v₂ via q(-1,1,0) = 1.`,
+              `u₁ = (1,0,0), v₂ = e₂ - ⟨e₂,u₁⟩u₁ = (-1,1,0) de norme √q(-1,1,0) = 1, donc u₂ = (-1,1,0).`,
+              `u₂ est maintenant strictement orthogonal à u₁ pour la métrique G.`
+            ]
+          },
+          {
+            title: `Étape 3 — Gram-Schmidt : construire u₃`,
+            rule: `v₃ = e₃ - ⟨e₃,u₁⟩u₁ - ⟨e₃,u₂⟩u₂`,
+            math: `\\langle e_3,u_1\\rangle = 0,\\; \\langle e_3,u_2\\rangle = -G_{31}+G_{32} = 1 \\implies v_3 = e_3 - u_2 = (1,-1,1),\\; \\|v_3\\|^2 = q(1,-1,1) = 2 \\implies u_3 = \\frac{1}{\\sqrt{2}}(1,-1,1)`,
+            explain: [
+              `Au CP1 : est-ce que e₃ penche sur u₁ ? G₃₁ = 0, donc non ! Est-ce qu’il penche sur u₂=(-1,1,0) ? ⟨e₃, -e₁+e₂⟩ = -G₃₁ + G₃₂ = -0 + 1 = 1. On retire 1 fois u₂ à e₃ : v₃ = (0,0,1) - (-1,1,0) = (1, -1, 1). On mesure sa longueur avec q(1,-1,1) : (1-1)² + (-1+1)² + 2(1)² = 2. Sa norme vaut √2, on divise donc par √2 !`,
+              `On retire à e₃ ses composantes selon u₁ (nulle) et u₂ (égale à 1), puis on divise v₃ par ||v₃|| = √2.`,
+              `u₃ = (1/√2)(1, -1, 1). La famille (u₁, u₂, u₃) est orthonormée pour ⟨·,·⟩.`,
+              `Dans cette nouvelle base orthonormée, la matrice du produit scalaire redevient l’identité I₃.`
+            ]
+          },
+          {
+            title: `Étape 4 — Orthogonal de F = Vect(e₁), norme ||e₃|| et angle (e₁, e₂)`,
+            rule: `⟨x, e₁⟩ = 0 et cos θ = ⟨e₁,e₂⟩ / (||e₁|| ||e₂||)`,
+            math: `F^\\perp = \\{x: x_1+x_2=0\\} = \\operatorname{Vect}\\big((-1,1,0),(0,0,1)\\big) \\;;\\quad \\|e_3\\|=\\sqrt{G_{33}}=\\sqrt{3} \\;;\\quad \\cos\\theta = \\frac{G_{12}}{\\sqrt{G_{11}G_{22}}} = \\frac{1}{1\\cdot\\sqrt{2}} \\implies \\theta = \\frac{\\pi}{4}`,
+            explain: [
+              `Au CP1 : être orthogonal à e₁=(1,0,0), ce n’est PAS x₁=0 ! Avec notre règle ⟨x, e₁⟩ = 1·x₁ + 1·x₂ + 0·x₃ = x₁ + x₂ = 0, donc x₂ = -x₁. Deux vecteurs simples qui respectent ça : (-1,1,0) et (0,0,1). Pour la norme de e₃ : ||e₃|| = √G₃₃ = √3. Pour l’angle entre e₁ et e₂ : cos θ = 1 / (1 × √2) = √2/2, soit 45° (π/4) !`,
+              `On calcule ⟨x, e₁⟩ via la première ligne de G, puis on applique les formules de norme et d’angle en lisant G₃₃, G₁₁, G₂₂ et G₁₂.`,
+              `F⊥ = Vect((-1,1,0), (0,0,1)) (aussi Vect(u₂, u₃)), ||e₃|| = √3 et θ = arccos(1/√2) = π/4.`,
+              `Deux axes qui paraissaient perpendiculaires géométriquement forment en réalité un angle de 45° sous l’effet du couplage G₁₂ = 1.`
+            ]
+          }
+        ]
+      },
+      {
+        id: 6,
+        chap: `Chapitre 3 · Projection orthogonale dans ℝ⁴`,
+        title: `Exercice 6 — Projection orthogonale, distance et Pythagore dans ℝ⁴`,
+        subtitle: `Projeter un vecteur w sur un plan F de ℝ⁴ comme une ombre portée à midi, et vérifier Pythagore.`,
+        enonce: `Dans $\\mathbb{R}^4$ canonique, $F=\\operatorname{Vect}(u_1,u_2)$ avec $u_1=(1,0,1,0)$, $u_2=(1,1,1,1)$ et $w=(1,2,0,0)$. 1) Base orthonormée $(e_1,e_2)$ de $F$. 2) Calculer $p_F(w)$, $d(w,F)$ et vérifier $\\|w\\|^2=\\|p_F(w)\\|^2+d(w,F)^2$. 3) Équations et base de $F^\\perp$.`,
+        metaphorTitle: `Métaphore CP1 : L’ombre portée au sol à midi`,
+        metaphorText: `Imaginez un bâton w planté de travers dans le sol F, et un soleil tapant tout droit à la verticale (90°). L’ombre du bâton sur le sol, c’est p_F(w) ! La ficelle tendue tout droit de la pointe du bâton jusqu’au bout de son ombre, c’est w - p_F(w), et sa longueur est la distance d(w, F). L’ombre, la ficelle et le bâton forment un triangle rectangle parfait : Pythagore s’applique même en 4 dimensions !`,
+        metaphorSvg: `<svg width="230" height="135" viewBox="0 0 230 135" aria-hidden="true">
+          <polygon points="20,105 185,105 215,82 50,82" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+          <line x1="55" y1="95" x2="155" y2="25" stroke="var(--primary)" stroke-width="2.5"/>
+          <line x1="55" y1="95" x2="155" y2="95" stroke="var(--data-1)" stroke-width="3"/>
+          <line x1="155" y1="25" x2="155" y2="95" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="4 3"/>
+          <rect x="147" y="87" width="8" height="8" fill="none" stroke="var(--primary)" stroke-width="1"/>
+          <text x="85" y="50" font-family="var(--font-label)" font-size="11" font-weight="700">w</text>
+          <text x="90" y="114" font-family="var(--font-label)" font-size="10" fill="var(--data-1)">p_F(w) ombre</text>
+          <text x="160" y="65" font-family="var(--font-label)" font-size="10" fill="var(--data-4)">d(w,F)</text>
+        </svg>`,
+        whyTrap: `Attention : pour calculer p_F(w) = ⟨w, e₁⟩e₁ + ⟨w, e₂⟩e₂, il faut IMPÉRATIVEMENT utiliser une base ORTHONORMÉE (e₁, e₂) de F, jamais les vecteurs de départ (u₁, u₂) qui ne sont ni orthogonaux ni unitaires !`,
+        whyTip: `Contrôle éclair après le calcul : vérifiez que le reste r = w - p_F(w) vérifie r · u₁ = 0 et r · u₂ = 0. Si les deux produits scalaires font 0, votre projection est garantie exacte !`,
+        steps: [
+          {
+            title: `Étape 1 — Orthonormaliser F = Vect(u₁, u₂)`,
+            rule: `Gram-Schmidt dans ℝ⁴ canonique`,
+            math: `\\|u_1\\|=\\sqrt{2}\\implies e_1=\\frac{1}{\\sqrt{2}}(1,0,1,0) \\;;\\quad \\langle u_2,e_1\\rangle=\\sqrt{2} \\implies v_2 = u_2 - u_1 = (0,1,0,1) \\implies e_2=\\frac{1}{\\sqrt{2}}(0,1,0,1)`,
+            explain: [
+              `Au CP1 : u₁ = (1,0,1,0) a deux 1 et deux 0. Sa longueur au carré est 1²+0+1²+0 = 2, donc sa norme est √2. On le divise par √2 pour avoir e₁. Ensuite u₂·e₁ = (1×1 + 1×0 + 1×1 + 1×0)/√2 = 2/√2 = √2. On enlève √2·e₁ = u₁ à u₂ : (1,1,1,1) - (1,0,1,0) = (0,1,0,1) ! Sa norme est aussi √2, donc e₂ = (0,1,0,1)/√2.`,
+              `On normalise u₁ en e₁, puis on soustrait à u₂ sa projection √2 e₁ = u₁, ce qui donne v₂=(0,1,0,1) de norme √2.`,
+              `Base orthonormée de F : e₁ = (1/√2)(1,0,1,0) et e₂ = (1/√2)(0,1,0,1).`,
+              `On a décomposé le sous-espace F en deux axes strictement orthogonaux de norme 1.`
+            ]
+          },
+          {
+            title: `Étape 2 — Projection orthogonale p_F(w), distance et Pythagore`,
+            rule: `p_F(w) = ⟨w,e₁⟩e₁ + ⟨w,e₂⟩e₂`,
+            math: `\\langle w,e_1\\rangle=\\frac{1}{\\sqrt{2}},\\; \\langle w,e_2\\rangle=\\sqrt{2} \\implies p_F(w)=\\left(\\tfrac{1}{2},1,\\tfrac{1}{2},1\\right),\\; d(w,F)=\\|w-p_F(w)\\|=\\sqrt{\\tfrac{5}{2}}=\\frac{\\sqrt{10}}{2},\\; \\frac{5}{2}+\\frac{5}{2}=5=\\|w\\|^2`,
+            explain: [
+              `Au CP1 : on calcule les deux ombres de w=(1,2,0,0) : sur e₁, (1×1+0+0+0)/√2 = 1/√2. Sur e₂, (0+2×1+0+0)/√2 = 2/√2. On reconstruit l’ombre : (1/√2)·(1/√2)(1,0,1,0) + (2/√2)·(1/√2)(0,1,0,1) = (1/2)(1,0,1,0) + 1(0,1,0,1) = (1/2, 1, 1/2, 1). Le reste w - p_F(w) vaut (1/2, 1, -1/2, -1). Sa longueur au carré est 1/4 + 1 + 1/4 + 1 = 5/2. Et ||p_F(w)||² = 1/4 + 1 + 1/4 + 1 = 5/2. On additionne : 5/2 + 5/2 = 5 = 1² + 2² = ||w||² !`,
+              `Les coefficients de projection sur e₁ et e₂ permettent d’obtenir p_F(w) = (1/2, 1, 1/2, 1). On vérifie l’identité de Pythagore : 5/2 + 5/2 = 5.`,
+              `p_F(w) = (1/2, 1, 1/2, 1), d(w,F) = √10/2, et ||p_F(w)||² + d(w,F)² = 5/2 + 5/2 = 5 = ||w||².`,
+              `En traitement du signal, p_F(w) est la meilleure approximation par moindres carrés de w dans le sous-espace F, et d(w,F)² est l’énergie de l’erreur résiduelle.`
+            ]
+          },
+          {
+            title: `Étape 3 — Équations et base de F⊥`,
+            rule: `x ∈ F⊥ ⇔ ⟨x, u₁⟩ = 0 et ⟨x, u₂⟩ = 0`,
+            math: `\\begin{cases}x_1+x_3=0\\\\x_1+x_2+x_3+x_4=0\\end{cases} \\iff \\begin{cases}x_3=-x_1\\\\x_4=-x_2\\end{cases} \\implies F^\\perp = \\operatorname{Vect}\\big((1,0,-1,0),(0,1,0,-1)\\big)`,
+            explain: [
+              `Au CP1 : pour être à 90° de tout le plan F, il suffit d’être à 90° de u₁ et de u₂. Avec u₁=(1,0,1,0) → x₁ + x₃ = 0, donc x₃ = -x₁. Avec u₂=(1,1,1,1) → x₁ + x₂ + x₃ + x₄ = 0. Comme x₁+x₃=0 s’annule, il reste x₂ + x₄ = 0, donc x₄ = -x₂ ! On pose d’abord x₁=1, x₂=0 → (1,0,-1,0), puis x₁=0, x₂=1 → (0,1,0,-1). Dimensions : 2 + 2 = 4 !`,
+              `Un vecteur est orthogonal à F ssi il est orthogonal aux générateurs u₁ et u₂. Le système donne 2 paramètres libres, soit dim F⊥ = 2.`,
+              `F⊥ = Vect((1,0,-1,0), (0,1,0,-1)), et dim F + dim F⊥ = 2 + 2 = 4 = dim ℝ⁴.`,
+              `ℝ⁴ est somme directe orthogonale F ⊕ F⊥ : le signal utile (F) et le bruit orthogonal (F⊥) sont totalement découplés.`
+            ]
+          }
+        ]
+      },
+      {
+        id: 7,
+        chap: `Applications EEA · Circuit RC couplé`,
+        title: `Exercice 7 — Décharge de deux condensateurs couplés (Circuit RC)`,
+        subtitle: `Comprendre physiquement le mode commun lent et le mode différentiel rapide, et mesurer la dissipation par effet Joule.`,
+        enonce: `Deux condensateurs $C$ reliés à la masse via $R$, et reliés entre eux via $R$. Avec $RC=1\\text{ s}$, $V' = A V$ où $A=\\begin{pmatrix}-2&1\\\\1&-2\\end{pmatrix}$. 1) Valeurs propres, base orthonormée propre et interprétation des modes. 2) $V(0)=(2,0) \\implies v_1(t), v_2(t)$. 3) Instant $t^*$ du max de $v_2$ et décroissance de l’énergie $E(t)$.`,
+        metaphorTitle: `Métaphore CP1 : Deux châteaux d’eau reliés par un tuyau central`,
+        metaphorText: `Imaginez deux réservoirs d’eau : chacun a une fuite R vers le sol, et ils sont reliés au milieu par un pont R. Si les deux réservoirs ont le MÊME niveau (mode f₁ en phase), aucune eau ne traverse le pont : ils se vident doucement par le bas (τ₁ = 1 s). S’ils sont inversés (mode f₂ : un plein, un vide), l’eau se rue en plus par le pont central : ça se vide 3 fois plus vite (τ₂ = 1/3 s) !`,
+        metaphorSvg: `<svg width="230" height="135" viewBox="0 0 230 135" aria-hidden="true">
+          <rect x="25" y="30" width="46" height="65" fill="var(--surface-container)" stroke="var(--data-1)" stroke-width="2"/>
+          <rect x="27" y="45" width="42" height="48" fill="var(--data-1)" opacity="0.3"/>
+          <rect x="159" y="30" width="46" height="65" fill="var(--surface-container)" stroke="var(--data-2)" stroke-width="2"/>
+          <rect x="161" y="75" width="42" height="18" fill="var(--data-2)" opacity="0.3"/>
+          <rect x="92" y="48" width="46" height="14" fill="var(--background)" stroke="var(--primary)" stroke-width="1.5"/>
+          <line x1="71" y1="55" x2="92" y2="55" stroke="var(--primary)" stroke-width="2"/>
+          <line x1="138" y1="55" x2="159" y2="55" stroke="var(--primary)" stroke-width="2"/>
+          <text x="40" y="114" font-family="var(--font-label)" font-size="10" fill="var(--data-1)">C₁ (v₁)</text>
+          <text x="174" y="114" font-family="var(--font-label)" font-size="10" fill="var(--data-2)">C₂ (v₂)</text>
+          <text x="109" y="59" font-family="var(--font-label)" font-size="9">R</text>
+        </svg>`,
+        whyTrap: `Oublier le facteur 1/√2 en normalisant les vecteurs propres (1,1) et (1,-1) ! Sans base orthonormée, P⁻¹ ≠ ᵗP et les projections ⟨V(0), fᵢ⟩ seraient fausses d’un facteur 2. Autre erreur : oublier que la dérivée de e⁻³ᵗ sort un -3 (pas un +3).`,
+        whyTip: `Vérifiez toujours votre solution aux bornes : à t=0, v₁(0) = 1+1 = 2 V et v₂(0) = 1-1 = 0 V. Quand t → ∞, les deux tensions retombent à 0 V.`,
+        steps: [
+          {
+            title: `Étape 1 — Loi des nœuds, matrice A et base orthonormée propre`,
+            rule: `Matrice symétrique réelle → théorème spectral`,
+            math: `A = \\begin{pmatrix}-2&1\\\\1&-2\\end{pmatrix},\\; P_A(\\lambda)=(\\lambda+2)^2-1=(\\lambda+1)(\\lambda+3) \\implies f_1=\\frac{1}{\\sqrt{2}}\\begin{pmatrix}1\\\\1\\end{pmatrix}\\;(\\lambda_1=-1),\\; f_2=\\frac{1}{\\sqrt{2}}\\begin{pmatrix}1\\\\-1\\end{pmatrix}\\;(\\lambda_2=-3)`,
+            explain: [
+              `Au CP1 : avec RC=1, la loi des nœuds dit v₁' = -v₁ - (v₁ - v₂) = -2v₁ + v₂, et pareil pour v₂'. Donc la matrice est (-2, 1 ; 1, -2). Pour le polynôme caractéristique : (-2-λ)² - 1 = (λ+2)² - 1² = (λ+2-1)(λ+2+1) = (λ+1)(λ+3) → racines -1 et -3 ! Comme la matrice est symétrique, ses deux rails f₁=(1,1)/√2 et f₂=(1,-1)/√2 sont automatiquement à 90° !`,
+              `On écrit V' = A V, on factorise P_A(λ) par a²-b² et on normalise les deux vecteurs propres orthogonaux (1,1) et (1,-1).`,
+              `Sp(A) = {-1, -3}. Base orthonormée propre : f₁ = (1/√2)(1,1)ᵀ (mode commun, τ₁ = RC = 1 s) et f₂ = (1/√2)(1,-1)ᵀ (mode différentiel, τ₂ = RC/3 = 1/3 s).`,
+              `En mode commun (v₁=v₂), aucun courant ne passe dans la résistance centrale : τ₁ = RC. En mode différentiel (v₁=-v₂), la tension aux bornes du R central vaut 2v₁, triplant le courant de décharge (τ₂ = RC/3).`
+            ]
+          },
+          {
+            title: `Étape 2 — Réponse temporelle v₁(t) et v₂(t) pour V(0) = (2, 0)`,
+            rule: `V(t) = ⟨V(0), f₁⟩ e⁻ᵗ f₁ + ⟨V(0), f₂⟩ e⁻³ᵗ f₂`,
+            math: `\\langle V(0),f_1\\rangle = \\langle V(0),f_2\\rangle = \\sqrt{2} \\implies V(t)=\\sqrt{2}e^{-t}f_1+\\sqrt{2}e^{-3t}f_2 \\implies v_1(t)=e^{-t}+e^{-3t},\\quad v_2(t)=e^{-t}-e^{-3t}`,
+            explain: [
+              `Au CP1 : on projette le départ V(0)=(2,0) sur nos deux rails : 2×(1/√2) + 0 = 2/√2 = √2 pour les deux ! Ensuite chaque mode décroît à sa vitesse (e⁻ᵗ et e⁻³ᵗ). Quand on multiplie √2 par (1/√2), les √2 s’annulent gentiment ! Il reste v₁(t) = e⁻ᵗ + e⁻³ᵗ et v₂(t) = e⁻ᵗ - e⁻³ᵗ.`,
+              `Grâce à l’orthogonalité de P, les coordonnées modales à t=0 sont simplement les produits scalaires ⟨V(0), fᵢ⟩ = √2. On recompose ensuite v₁(t) et v₂(t).`,
+              `V(t) = √2 e⁻ᵗ f₁ + √2 e⁻³ᵗ f₂, soit v₁(t) = e⁻ᵗ + e⁻³ᵗ et v₂(t) = e⁻ᵗ - e⁻³ᵗ pour tout t ≥ 0.`,
+              `Physiquement, v₂ démarre à 0 V, se charge grâce à C₁ via le pont R, puis les deux condensateurs s’égalisent vers le mode lent e⁻ᵗ.`
+            ]
+          },
+          {
+            title: `Étape 3 — Instant t* du pic de v₂(t) et dissipation Joule de l’énergie`,
+            rule: `v₂'(t*) = 0 et E'(t) = C ᵗV A V < 0`,
+            math: `v_2'(t)=-e^{-t}+3e^{-3t}=e^{-3t}(3-e^{2t})=0 \\implies t^*=\\frac{\\ln 3}{2}\\approx 0{,}55\\text{ s},\\; v_2(t^*)=\\frac{2\\sqrt{3}}{9}\\approx 0{,}385\\text{ V}\\;;\\quad E'(t)=-C(2e^{-2t}+6e^{-6t}) < 0`,
+            explain: [
+              `Au CP1 : au début v₂ monte (car C₁ lui envoie du courant), puis v₂ redescend (car tout se vide vers la masse). Tout en haut de la bosse, la pente v₂'(t) vaut 0 ! On résout -e⁻ᵗ + 3e⁻³ᵗ = 0 → e²ᵗ = 3 → 2t = ln 3 → t* = (ln 3)/2 ≈ 0,55 s. Pour l’énergie E(t), sa dérivée est toujours négative : c’est normal, l’électricité chauffe les résistances (effet Joule) et ne revient jamais !`,
+              `On annule v₂'(t) pour localiser le maximum en t* = (ln 3)/2. On calcule E(t) = C(e⁻²ᵗ + e⁻⁶ᵗ) dont la dérivée est strictement négative.`,
+              `v₂ maximale en t* = (ln 3)/2 s (v₂(t*) = 2√3/9 V). E'(t) = C ᵗV A V < 0 car A est définie négative (Sp(A) ⊂ ℝ₋*) : E décroît strictement par effet Joule.`,
+              `La définie négativité de A constitue une preuve directe au sens de Lyapunov que le circuit est passif et asymptotiquement stable.`
+            ]
+          }
+        ]
+      },
+      {
+        id: 8,
+        chap: `Applications EEA · Bobines couplées`,
+        title: `Exercice 8 — Énergie magnétique de deux bobines couplées`,
+        subtitle: `Lien entre définie positivité et couplage k < 1, flux compensés pour k = 1, et extrema d’énergie sur le cercle unitaire.`,
+        enonce: `Deux bobines d’inductances $L_1, L_2 > 0$ et mutuelle $M \\in \\mathbb{R}$. Énergie : $W(i_1,i_2)=\\frac{1}{2}L_1 i_1^2 + M i_1 i_2 + \\frac{1}{2}L_2 i_2^2$. 1) Matrice, forme polaire, réduction de Gauss. 2) Prouver $W$ déf. pos. $\\iff k = |M|/\\sqrt{L_1 L_2} < 1$ ; cas $k=1$ (rang, signature, $\\ker W$). 3) $L_1=L_2=2\\text{ H}, M=1\\text{ H}$ : extrema de $W$ sur $i_1^2+i_2^2=1$.`,
+        metaphorTitle: `Métaphore CP1 : Deux aimants côte à côte (s’entraident ou se neutralisent)`,
+        metaphorText: `Quand deux bobines sont proches, le champ magnétique de l’une traverse l’autre (couplage M). Si k < 1, il y a toujours un peu de champ qui fuit dans l’air : impossible d’annuler totalement l’énergie magnétique avec des courants non nuls. Si k = 1 (couplage parfait sans fuite), on peut envoyer deux courants opposés bien dosés pour que leurs champs s’annulent pile poil : zéro énergie stockée !`,
+        metaphorSvg: `<svg width="230" height="135" viewBox="0 0 230 135" aria-hidden="true">
+          <rect x="35" y="38" width="42" height="58" rx="4" fill="var(--surface-container)" stroke="var(--data-1)" stroke-width="2.5"/>
+          <rect x="153" y="38" width="42" height="58" rx="4" fill="var(--surface-container)" stroke="var(--data-2)" stroke-width="2.5"/>
+          <path d="M 77 50 Q 115 34 153 50" fill="none" stroke="var(--tertiary)" stroke-width="2"/>
+          <path d="M 77 67 Q 115 67 153 67" fill="none" stroke="var(--tertiary)" stroke-width="2"/>
+          <path d="M 77 84 Q 115 100 153 84" fill="none" stroke="var(--tertiary)" stroke-width="2"/>
+          <text x="48" y="72" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-1)">L₁</text>
+          <text x="166" y="72" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-2)">L₂</text>
+          <text x="95" y="26" font-family="var(--font-label)" font-size="10" fill="var(--tertiary)">Couplage M</text>
+        </svg>`,
+        whyTrap: `Attention au facteur 1/2 dans la matrice de W : puisque le terme croisé dans W est M·i₁i₂ (sans 1/2), hors diagonale on met M/2 ! Et sur la diagonale on met L₁/2 et L₂/2.`,
+        whyTip: `Pour trouver le min et le max sur le cercle i₁² + i₂² = 1 (avec L₁=L₂=2, M=1), les valeurs propres de la matrice symétrique S sont directement W_min (1/2 J) et W_max (3/2 J), atteintes dans la direction des vecteurs propres unitaires !`,
+        steps: [
+          {
+            title: `Étape 1 — Matrice, forme polaire et réduction de Gauss de W`,
+            rule: `Complétion du carré en i₁ (car L₁ > 0)`,
+            math: `\\operatorname{Mat}(W)=\\begin{pmatrix}\\tfrac{L_1}{2}&\\tfrac{M}{2}\\\\\\tfrac{M}{2}&\\tfrac{L_2}{2}\\end{pmatrix},\\quad W = \\frac{L_1}{2}\\left(i_1+\\frac{M}{L_1}i_2\\right)^2 + \\frac{L_1L_2-M^2}{2L_1}\\,i_2^2`,
+            explain: [
+              `Au CP1 : on factorise L₁/2 devant tout ce qui contient i₁ : (L₁/2)[i₁² + (2M/L₁)i₁i₂]. Quel carré donne ça ? [i₁ + (M/L₁)i₂]² ! Il fabrique en trop (M²/L₁²)i₂². Multiplié par L₁/2, on enlève (M²/(2L₁))i₂² à (L₂/2)i₂², ce qui laisse (L₁L₂ - M²)/(2L₁) · i₂².`,
+              `On met L₁/2 en facteur sur i₁ puis on complète le carré. La forme polaire s’écrit φ(i,j) = ½L₁i₁j₁ + ½M(i₁j₂+i₂j₁) + ½L₂i₂j₂.`,
+              `Les deux formes linéaires i₁+(M/L₁)i₂ et i₂ sont indépendantes et L₁ > 0. Le signe du second carré est celui de L₁L₂ - M².`,
+              `En électrotechnique, le terme M²/(2L₁) correspond à l’inductance de fuite ramenée au secondaire.`
+            ]
+          },
+          {
+            title: `Étape 2 — Condition k < 1 et couplage parfait k = 1`,
+            rule: `W déf. pos. ⇔ L₁L₂ - M² > 0 ; cas k = 1 ⇒ ker W`,
+            math: `k=\\frac{|M|}{\\sqrt{L_1L_2}}<1 \\iff M^2<L_1L_2 \\quad;\\quad k=1 \\implies W=\\frac{L_1}{2}\\left(i_1+\\frac{M}{L_1}i_2\\right)^2,\\; \\operatorname{sig}(1,0),\\; \\ker W = \\operatorname{Vect}\\big((M,-L_1)\\big)`,
+            explain: [
+              `Au CP1 : pour que l’énergie W soit toujours > 0 dès qu’il y a du courant, il faut que le 2ᵉ coefficient soit > 0, donc L₁L₂ - M² > 0, c’est-à-dire M² < L₁L₂ → k < 1 ! Si k = 1 (couplage parfait), le 2ᵉ carré vaut ZERO ! Il ne reste qu’un seul carré : rang 1, signature (1,0). Pour avoir énergie nulle, il suffit de faire i₁ + (M/L₁)i₂ = 0 → L₁i₁ + Mi₂ = 0 → vecteur (M, -L₁).`,
+              `Pour k=1, M² = L₁L₂ donc le deuxième terme s’annule : W est positive non définie, de rang 1 et noyau Vect((M, -L₁)).`,
+              `W définie positive ⇔ k < 1. Pour k = 1 : rg W = 1, sig (1,0), ker W = Vect((M, -L₁)) (flux magnétiques exactement compensés).`,
+              `C’est le modèle idéal du transformateur parfait sans fuite magnétique (L₁i₁ + Mi₂ = 0 signifie somme des ampères-tours nulle).`
+            ]
+          },
+          {
+            title: `Étape 3 — Extrema de W sur le cercle i₁² + i₂² = 1 (L₁=L₂=2, M=1)`,
+            rule: `Diagonalisation orthonormée de S = Mat(W)`,
+            math: `S=\\begin{pmatrix}1&\\tfrac{1}{2}\\\\\\tfrac{1}{2}&1\\end{pmatrix},\\; \\lambda_1=\\frac{3}{2},\\; \\lambda_2=\\frac{1}{2} \\implies W = \\frac{3}{2}X^2+\\frac{1}{2}Y^2 = \\frac{1}{2}+X^2 \\in \\left[\\frac{1}{2},\\frac{3}{2}\\right]`,
+            explain: [
+              `Au CP1 : avec L₁=L₂=2 et M=1, la matrice S est (1, 1/2 ; 1/2, 1). Ses valeurs propres sont 1 + 1/2 = 3/2 (avec courants égaux : ε₁=(1,1)/√2) et 1 - 1/2 = 1/2 (avec courants opposés : ε₂=(1,-1)/√2). Sur le cercle de rayon 1 (X²+Y²=1), on remplace Y² = 1 - X² : W = (3/2)X² + (1/2)(1-X²) = 1/2 + X². Comme X² va de 0 à 1, W va de 1/2 J (courants opposés) à 3/2 J (courants égaux) !`,
+              `On diagonalise S dans la base orthonormée (ε₁, ε₂). La relation i₁²+i₂² = X²+Y² = 1 permet d’encadrer W entre les deux valeurs propres 1/2 et 3/2.`,
+              `W_min = 1/2 J atteint en ±(1/√2)(1,-1) (courants opposés) ; W_max = 3/2 J atteint en ±(1/√2)(1,1) (courants égaux).`,
+              `Les axes principaux de l’ellipse d’iso-énergie correspondent aux modes additif (flux qui s’additionnent : W_max) et soustractif (flux qui s’opposent : W_min).`
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. RENDERING ENGINE
+    // =========================================================================
+    function renderMathSafe(el) {
+      if (!el || typeof window.renderMathInElement !== 'function') return;
+      try {
+        window.renderMathInElement(el, {
+          delimiters: [
+            { left: `$$`, right: `$$`, display: true },
+            { left: `$`, right: `$`, display: false }
+          ],
+          throwOnError: false
+        });
+      } catch (e) {
+        // Ignore KaTeX parse edge cases gracefully
+      }
+    }
+
+    function buildPage() {
+      const tocList = document.getElementById('toc-list');
+      const container = document.getElementById('exercises-container');
+      if (!tocList || !container) return;
+
+      tocList.innerHTML = EXERCISES.map(ex => {
+        const done = !!appState.completed[ex.id];
+        return `
+          <li>
+            <a href="#ex-${ex.id}" class="toc-link ${done ? 'is-done' : ''}" id="toc-link-${ex.id}">
+              <span class="toc-left">
+                <span class="index-num">0${ex.id}</span>
+                <span>Ex. ${ex.id}</span>
+              </span>
+              <span class="toc-status" id="toc-status-${ex.id}">${done ? 'Maîtrisé' : 'En cours'}</span>
+            </a>
+          </li>
+        `;
+      }).join('');
+
+      EXERCISES.forEach(ex => {
+        const slot = document.getElementById(`ex-${ex.id}-slot`);
+        if (!slot) return;
+        slot.innerHTML = `
+          <section class="ex-section" id="ex-${ex.id}" aria-labelledby="ex-title-${ex.id}">
+            <div class="ex-header">
+              <div class="ex-chap-row">
+                <span class="dossier-pill">Exercice 0${ex.id}</span>
+                <span class="dossier-meta">${ex.chap}</span>
+              </div>
+              <h2 class="ex-title" id="ex-title-${ex.id}">${ex.title}</h2>
+              <p class="ex-subtitle">${ex.subtitle}</p>
+            </div>
+
+            <div class="enonce-card">
+              <span class="enonce-label">Énoncé officiel de la fiche TD</span>
+              <div class="enonce-body">${ex.enonce}</div>
+            </div>
+
+            <div class="metaphor-banner">
+              <div class="metaphor-text">
+                <span class="metaphor-tag">Ancrage visuel CP1</span>
+                <h4>${ex.metaphorTitle}</h4>
+                <p>${ex.metaphorText}</p>
+              </div>
+              <div class="metaphor-svg-box">${ex.metaphorSvg}</div>
+            </div>
+
+            <div class="stepper-card">
+              <div class="stepper-toolbar">
+                <span class="stepper-counter" id="step-counter-${ex.id}">Étape 1 / ${ex.steps.length}</span>
+                <div class="stepper-actions">
+                  <button type="button" class="btn btn-secondary" id="btn-prev-${ex.id}" onclick="prevStep(${ex.id})">Précédente</button>
+                  <button type="button" class="btn btn-primary" id="btn-next-${ex.id}" onclick="nextStep(${ex.id})">Étape suivante</button>
+                  <button type="button" class="btn btn-secondary" onclick="showAllSteps(${ex.id})">Tout révéler</button>
+                  <button type="button" class="btn btn-done ${appState.completed[ex.id] ? 'is-completed' : ''}" id="btn-done-${ex.id}" onclick="toggleComplete(${ex.id})">
+                    ${appState.completed[ex.id] ? 'Validé' : 'Marquer maîtrisé'}
+                  </button>
+                </div>
+              </div>
+              <div class="steps-list" id="steps-list-${ex.id}"></div>
+            </div>
+
+            <div class="why-toggle-box">
+              <button type="button" class="why-toggle-btn" id="why-btn-${ex.id}" aria-expanded="false" onclick="toggleWhy(${ex.id})">
+                <span>Pourquoi ce calcul ? Astuces anti-erreurs et pièges d’examen</span>
+                <span class="dossier-meta" id="why-chevron-${ex.id}">Afficher</span>
+              </button>
+              <div class="why-content" id="why-content-${ex.id}">
+                <div class="trap-grid">
+                  <div class="trap-box is-trap">
+                    <strong>Piège classique en contrôle</strong>
+                    <span>${ex.whyTrap}</span>
+                  </div>
+                  <div class="trap-box is-astuce">
+                    <strong>Astuce anti-erreur</strong>
+                    <span>${ex.whyTip}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+      });
+
+      const rcP = appState.rcParams;
+      const rcV10El = document.getElementById('rc-v10');
+      const rcV20El = document.getElementById('rc-v20');
+      const rcTauEl = document.getElementById('rc-tau');
+      const rcTimeEl = document.getElementById('rc-time');
+      if (rcV10El) rcV10El.value = String(rcP.v10);
+      if (rcV20El) rcV20El.value = String(rcP.v20);
+      if (rcTauEl) rcTauEl.value = String(rcP.r * rcP.c);
+      if (rcTimeEl) rcTimeEl.value = String(rcP.t);
+
+      const cP = appState.coilParams;
+      const cL1El = document.getElementById('coil-l1');
+      const cL2El = document.getElementById('coil-l2');
+      const cKEl = document.getElementById('coil-k');
+      const cTEl = document.getElementById('coil-theta');
+      if (cL1El) cL1El.value = String(cP.l1);
+      if (cL2El) cL2El.value = String(cP.l2);
+      if (cKEl) cKEl.value = String(cP.k);
+      if (cTEl) cTEl.value = String(cP.theta);
+
+      EXERCISES.forEach(ex => renderStepsForExercise(ex.id));
+      renderMathSafe(container);
+      updateProgressUI();
+      updateLevelUI();
+      updateRcSimulator();
+      updateCoilSimulator();
+    }
+
+    function renderStepsForExercise(exId) {
+      const ex = EXERCISES.find(item => item.id === exId);
+      const listEl = document.getElementById(`steps-list-${exId}`);
+      const counterEl = document.getElementById(`step-counter-${exId}`);
+      const prevBtn = document.getElementById(`btn-prev-${exId}`);
+      const nextBtn = document.getElementById(`btn-next-${exId}`);
+      if (!ex || !listEl) return;
+
+      const count = Math.max(1, Math.min(ex.steps.length, appState.stepsShown[exId] || 1));
+      appState.stepsShown[exId] = count;
+
+      if (counterEl) counterEl.textContent = `Étape ${count} / ${ex.steps.length}`;
+      if (prevBtn) prevBtn.disabled = count <= 1;
+      if (nextBtn) nextBtn.disabled = count >= ex.steps.length;
+
+      const lvl = appState.level;
+      listEl.innerHTML = ex.steps.slice(0, count).map((st, idx) => {
+        const isLatest = idx === count - 1;
+        return `
+          <article class="step-item ${isLatest ? 'is-latest' : ''}">
+            <div class="step-head">
+              <span class="step-num-title">${st.title}</span>
+              <span class="step-rule-badge">${st.rule}</span>
+            </div>
+            <div class="step-math">$$${st.math}$$</div>
+            <div class="step-explain">${st.explain[lvl]}</div>
+          </article>
+        `;
+      }).join('');
+
+      renderMathSafe(listEl);
+    }
+
+    // =========================================================================
+    // 4. INTERACTIVE LEVEL & STEP HANDLERS (HOISTED FUNCTIONS)
+    // =========================================================================
+    function applyLevelChange(newLevel) {
+      const parsed = Math.max(0, Math.min(3, parseInt(newLevel, 10) || 0));
+      appState.level = parsed;
+      updateLevelUI();
+      EXERCISES.forEach(ex => renderStepsForExercise(ex.id));
+      persistState();
+    }
+
+    function setLevelFromButton(lvl) {
+      const range = document.getElementById('level-range');
+      if (range) range.value = String(lvl);
+      applyLevelChange(lvl);
+    }
+
+    function setLevelFromSlider(val) {
+      applyLevelChange(val);
+    }
+
+    function updateLevelUI() {
+      const lvl = appState.level;
+      const meta = LEVEL_META[lvl] || LEVEL_META[0];
+      const summary = document.getElementById('active-level-summary');
+      if (summary) summary.textContent = meta.summary;
+
+      const range = document.getElementById('level-range');
+      if (range) range.value = String(lvl);
+
+      document.querySelectorAll('.level-btn').forEach(btn => {
+        const bLvl = parseInt(btn.getAttribute('data-level'), 10);
+        btn.classList.toggle('is-active', bLvl === lvl);
+      });
+    }
+
+    function nextStep(exId) {
+      const ex = EXERCISES.find(item => item.id === exId);
+      if (!ex) return;
+      const cur = appState.stepsShown[exId] || 1;
+      if (cur < ex.steps.length) {
+        appState.stepsShown[exId] = cur + 1;
+        renderStepsForExercise(exId);
+        persistState();
+      }
+    }
+
+    function prevStep(exId) {
+      const cur = appState.stepsShown[exId] || 1;
+      if (cur > 1) {
+        appState.stepsShown[exId] = cur - 1;
+        renderStepsForExercise(exId);
+        persistState();
+      }
+    }
+
+    function showAllSteps(exId) {
+      const ex = EXERCISES.find(item => item.id === exId);
+      if (!ex) return;
+      appState.stepsShown[exId] = ex.steps.length;
+      renderStepsForExercise(exId);
+      persistState();
+    }
+
+    function toggleWhy(exId) {
+      const content = document.getElementById(`why-content-${exId}`);
+      const btn = document.getElementById(`why-btn-${exId}`);
+      const chev = document.getElementById(`why-chevron-${exId}`);
+      if (!content || !btn) return;
+      const isOpen = content.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      if (chev) chev.textContent = isOpen ? 'Masquer' : 'Afficher';
+    }
+
+    function toggleComplete(exId) {
+      appState.completed[exId] = !appState.completed[exId];
+      updateProgressUI();
+      persistState();
+    }
+
+    function updateProgressUI() {
+      const total = EXERCISES.length;
+      const doneCount = EXERCISES.filter(ex => !!appState.completed[ex.id]).length;
+      const pct = Math.round((doneCount / total) * 100);
+
+      const headerLbl = document.getElementById('header-progress-label');
+      if (headerLbl) headerLbl.textContent = `${doneCount} / ${total} exercices validés`;
+
+      const kpiComp = document.getElementById('kpi-completed');
+      if (kpiComp) kpiComp.textContent = `${pct} %`;
+
+      const barFill = document.getElementById('sidebar-progress-fill');
+      if (barFill) barFill.style.width = `${pct}%`;
+
+      const barText = document.getElementById('sidebar-progress-text');
+      if (barText) barText.textContent = `${doneCount} sur ${total} maîtrisés`;
+
+      EXERCISES.forEach(ex => {
+        const done = !!appState.completed[ex.id];
+        const link = document.getElementById(`toc-link-${ex.id}`);
+        const status = document.getElementById(`toc-status-${ex.id}`);
+        const btn = document.getElementById(`btn-done-${ex.id}`);
+        if (link) link.classList.toggle('is-done', done);
+        if (status) status.textContent = done ? 'Maîtrisé' : 'En cours';
+        if (btn) {
+          btn.classList.toggle('is-completed', done);
+          btn.textContent = done ? 'Validé' : 'Marquer maîtrisé';
+        }
+      });
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Cliquer encore pour confirmer';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'Réinitialiser la progression';
+      appState.completed = {};
+      appState.stepsShown = { 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1 };
+      appState.level = 0;
+      EXERCISES.forEach(ex => renderStepsForExercise(ex.id));
+      updateLevelUI();
+      updateProgressUI();
+      persistState();
+    }
+
+    // =========================================================================
+    // 5. SIMULATOR 1: COUPLED RC CIRCUIT (EXERCISE 7)
+    // =========================================================================
+    function setRcPreset(v10, v20, r, c, t) {
+      appState.rcParams = { v10, v20, r, c, t };
+      const e1 = document.getElementById('rc-v10');
+      const e2 = document.getElementById('rc-v20');
+      const etau = document.getElementById('rc-tau');
+      const et = document.getElementById('rc-time');
+      if (e1) e1.value = String(v10);
+      if (e2) e2.value = String(v20);
+      if (etau) etau.value = String(r * c);
+      if (et) et.value = String(t);
+      updateRcSimulator();
+      persistState();
+    }
+
+    function onRcControl() {
+      const e1 = document.getElementById('rc-v10');
+      const e2 = document.getElementById('rc-v20');
+      const etau = document.getElementById('rc-tau');
+      const et = document.getElementById('rc-time');
+      if (!e1 || !e2 || !etau || !et) return;
+      appState.rcParams = {
+        v10: parseFloat(e1.value),
+        v20: parseFloat(e2.value),
+        r: parseFloat(etau.value),
+        c: 1,
+        t: parseFloat(et.value)
+      };
+      updateRcSimulator();
+      persistState();
+    }
+
+    function updateRcSimulator() {
+      const box = document.getElementById('rc-svg-container');
+      if (!box) return;
+      const { v10, v20, r, c, t } = appState.rcParams;
+      const rc = Math.max(0.25, r * c);
+
+      const lbl1 = document.getElementById('rc-v10-val');
+      const lbl2 = document.getElementById('rc-v20-val');
+      const lblTau = document.getElementById('rc-tau-val');
+      const lblT = document.getElementById('rc-time-val');
+      if (lbl1) lbl1.textContent = `${v10.toFixed(1)} V`;
+      if (lbl2) lbl2.textContent = `${v20.toFixed(1)} V`;
+      if (lblTau) lblTau.textContent = `${rc.toFixed(2)} s`;
+      if (lblT) lblT.textContent = `${t.toFixed(2)} s`;
+
+      const c1 = (v10 + v20) / 2;
+      const c2 = (v10 - v20) / 2;
+      const evalV1 = tt => c1 * Math.exp(-tt / rc) + c2 * Math.exp(-3 * tt / rc);
+      const evalV2 = tt => c1 * Math.exp(-tt / rc) - c2 * Math.exp(-3 * tt / rc);
+
+      const curV1 = evalV1(t);
+      const curV2 = evalV2(t);
+      const curE = 0.5 * (curV1 * curV1 + curV2 * curV2);
+
+      const mv1 = document.getElementById('rc-m-v1');
+      const mv2 = document.getElementById('rc-m-v2');
+      const me = document.getElementById('rc-m-e');
+      const mtaus = document.getElementById('rc-m-taus');
+      if (mv1) mv1.textContent = `${curV1.toFixed(3)} V`;
+      if (mv2) mv2.textContent = `${curV2.toFixed(3)} V`;
+      if (me) me.textContent = `${curE.toFixed(3)} J/F`;
+      if (mtaus) mtaus.textContent = `${rc.toFixed(2)} / ${(rc / 3).toFixed(2)} s`;
+
+      const W = 500, H = 205;
+      const padL = 40, padR = 20, padT = 20, padB = 30;
+      const pw = W - padL - padR;
+      const ph = H - padT - padB;
+      const tMax = 4.0;
+      const mapX = tt => padL + (tt / tMax) * pw;
+      const mapY = vv => padT + ((3.2 - vv) / 6.4) * ph;
+
+      let p1 = '', p2 = '', pComm = '';
+      const N = 80;
+      for (let i = 0; i <= N; i++) {
+        const tt = (i / N) * tMax;
+        const x = mapX(tt).toFixed(1);
+        const y1 = mapY(evalV1(tt)).toFixed(1);
+        const y2 = mapY(evalV2(tt)).toFixed(1);
+        const yc = mapY(c1 * Math.exp(-tt / rc)).toFixed(1);
+        p1 += (i === 0 ? `M ${x} ${y1}` : ` L ${x} ${y1}`);
+        p2 += (i === 0 ? `M ${x} ${y2}` : ` L ${x} ${y2}`);
+        pComm += (i === 0 ? `M ${x} ${yc}` : ` L ${x} ${yc}`);
+      }
+
+      const cx = mapX(t).toFixed(1);
+      const cy1 = mapY(curV1).toFixed(1);
+      const cy2 = mapY(curV2).toFixed(1);
+      const yZero = mapY(0).toFixed(1);
+
+      box.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" width="100%" height="205" role="img" aria-label="Courbes de décharge RC v1(t) et v2(t)">
+          <line x1="${padL}" y1="${yZero}" x2="${W - padR}" y2="${yZero}" stroke="var(--outline)" stroke-width="1"/>
+          <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="var(--outline-variant)" stroke-width="1"/>
+          <path d="${pComm}" fill="none" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <path d="${p1}" fill="none" stroke="var(--data-1)" stroke-width="2.5"/>
+          <path d="${p2}" fill="none" stroke="var(--data-2)" stroke-width="2.5"/>
+          <line x1="${cx}" y1="${padT}" x2="${cx}" y2="${H - padB}" stroke="var(--primary)" stroke-width="1" stroke-dasharray="2 2"/>
+          <circle cx="${cx}" cy="${cy1}" r="4.5" fill="var(--data-1)"/>
+          <circle cx="${cx}" cy="${cy2}" r="4.5" fill="var(--data-2)"/>
+          <text x="${padL + 6}" y="${padT + 10}" font-family="var(--font-label)" font-size="10" fill="var(--data-1)">v₁(t)</text>
+          <text x="${padL + 46}" y="${padT + 10}" font-family="var(--font-label)" font-size="10" fill="var(--data-2)">v₂(t)</text>
+          <text x="${padL + 86}" y="${padT + 10}" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">--- mode commun</text>
+          <text x="6" y="${yZero}" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">0V</text>
+          <text x="${W - padR - 25}" y="${H - 8}" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">4 s</text>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 6. SIMULATOR 2: COUPLED MAGNETIC COILS (EXERCISE 8)
+    // =========================================================================
+    function setCoilPreset(l1, l2, k, theta) {
+      appState.coilParams = { l1, l2, k, theta };
+      const e1 = document.getElementById('coil-l1');
+      const e2 = document.getElementById('coil-l2');
+      const ek = document.getElementById('coil-k');
+      const et = document.getElementById('coil-theta');
+      if (e1) e1.value = String(l1);
+      if (e2) e2.value = String(l2);
+      if (ek) ek.value = String(k);
+      if (et) et.value = String(theta);
+      updateCoilSimulator();
+      persistState();
+    }
+
+    function onCoilControl() {
+      const e1 = document.getElementById('coil-l1');
+      const e2 = document.getElementById('coil-l2');
+      const ek = document.getElementById('coil-k');
+      const et = document.getElementById('coil-theta');
+      if (!e1 || !e2 || !ek || !et) return;
+      appState.coilParams = {
+        l1: parseFloat(e1.value),
+        l2: parseFloat(e2.value),
+        k: parseFloat(ek.value),
+        theta: parseFloat(et.value)
+      };
+      updateCoilSimulator();
+      persistState();
+    }
+
+    function updateCoilSimulator() {
+      const box = document.getElementById('coil-svg-container');
+      if (!box) return;
+      const { l1, l2, k, theta } = appState.coilParams;
+      const M = k * Math.sqrt(l1 * l2);
+      const rad = (theta * Math.PI) / 180;
+      const i1 = Math.cos(rad);
+      const i2 = Math.sin(rad);
+      const evalW = ang => {
+        const c = Math.cos(ang), s = Math.sin(ang);
+        return 0.5 * l1 * c * c + M * c * s + 0.5 * l2 * s * s;
+      };
+      const curW = evalW(rad);
+
+      const lbl1 = document.getElementById('coil-l1-val');
+      const lbl2 = document.getElementById('coil-l2-val');
+      const lblk = document.getElementById('coil-k-val');
+      const lblt = document.getElementById('coil-theta-val');
+      if (lbl1) lbl1.textContent = `${l1.toFixed(1)} H`;
+      if (lbl2) lbl2.textContent = `${l2.toFixed(1)} H`;
+      if (lblk) lblk.textContent = k.toFixed(2);
+      if (lblt) lblt.textContent = `${theta}°`;
+
+      const mc = document.getElementById('coil-m-curr');
+      const mm = document.getElementById('coil-m-m');
+      const mw = document.getElementById('coil-m-w');
+      const msig = document.getElementById('coil-m-sig');
+      if (mc) mc.textContent = `(${i1.toFixed(2)}, ${i2.toFixed(2)})`;
+      if (mm) mm.textContent = `${M.toFixed(2)} H`;
+      if (mw) mw.textContent = `${curW.toFixed(3)} J`;
+      if (msig) msig.textContent = k >= 0.999 ? '(1, 0) k=1 noyau ≠ 0' : '(2, 0) déf. pos.';
+
+      // Draw unit circle + W(theta) polar plot on left, and energy curve W(theta) on right
+      const W = 500, H = 205;
+      const cx = 100, cy = 105, R = 68;
+      const px = (cx + R * i1).toFixed(1);
+      const py = (cy - R * i2).toFixed(1);
+
+      const gx0 = 225, gx1 = 480, gy0 = 25, gy1 = 175;
+      const wMax = 0.5 * (l1 + l2) + M + 0.2;
+      const mapGx = deg => gx0 + (deg / 360) * (gx1 - gx0);
+      const mapGy = val => gy1 - (val / Math.max(0.5, wMax)) * (gy1 - gy0);
+
+      let pathW = '';
+      for (let deg = 0; deg <= 360; deg += 5) {
+        const val = evalW((deg * Math.PI) / 180);
+        const x = mapGx(deg).toFixed(1);
+        const y = mapGy(val).toFixed(1);
+        pathW += (deg === 0 ? `M ${x} ${y}` : ` L ${x} ${y}`);
+      }
+      const curGx = mapGx(theta).toFixed(1);
+      const curGy = mapGy(curW).toFixed(1);
+
+      box.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" width="100%" height="205" role="img" aria-label="Cercle des courants unitaires et courbe d'énergie magnétique W(theta)">
+          <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--outline-variant)" stroke-width="1.5"/>
+          <line x1="${cx - R - 10}" y1="${cy}" x2="${cx + R + 10}" y2="${cy}" stroke="var(--outline-variant)" stroke-width="1"/>
+          <line x1="${cx}" y1="${cy - R - 10}" x2="${cx}" y2="${cy + R + 10}" stroke="var(--outline-variant)" stroke-width="1"/>
+          <line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}" stroke="var(--data-1)" stroke-width="2.5"/>
+          <circle cx="${px}" cy="${py}" r="5" fill="var(--data-2)"/>
+          <text x="${cx - 32}" y="18" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">i₁² + i₂² = 1</text>
+          <text x="${cx + R - 8}" y="${cy - 4}" font-family="var(--font-label)" font-size="9" fill="var(--on-surface-variant)">i₁</text>
+          <text x="${cx + 4}" y="${cy - R + 10}" font-family="var(--font-label)" font-size="9" fill="var(--on-surface-variant)">i₂</text>
+
+          <line x1="${gx0}" y1="${gy1}" x2="${gx1}" y2="${gy1}" stroke="var(--outline)" stroke-width="1"/>
+          <line x1="${gx0}" y1="${gy0}" x2="${gx0}" y2="${gy1}" stroke="var(--outline-variant)" stroke-width="1"/>
+          <path d="${pathW}" fill="none" stroke="var(--data-1)" stroke-width="2.5"/>
+          <line x1="${curGx}" y1="${gy0}" x2="${curGx}" y2="${gy1}" stroke="var(--primary)" stroke-width="1" stroke-dasharray="2 2"/>
+          <circle cx="${curGx}" cy="${curGy}" r="4.5" fill="var(--data-2)"/>
+          <text x="${gx0 + 4}" y="${gy0 - 6}" font-family="var(--font-label)" font-size="10" fill="var(--data-1)">Énergie W(θ) en Joules</text>
+          <text x="${gx0}" y="${gy1 + 14}" font-family="var(--font-label)" font-size="9" fill="var(--on-surface-variant)">0°</text>
+          <text x="${mapGx(135).toFixed(0)}" y="${gy1 + 14}" font-family="var(--font-label)" font-size="9" fill="var(--on-surface-variant)">135°</text>
+          <text x="${gx1 - 20}" y="${gy1 + 14}" font-family="var(--font-label)" font-size="9" fill="var(--on-surface-variant)">360°</text>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 7. PERSISTENCE (notebookAppApi) & INIT
+    // =========================================================================
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Ignore persistence errors in offline preview
+        }
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (typeof saved.level === 'number') appState.level = saved.level;
+            if (saved.stepsShown) appState.stepsShown = Object.assign({}, appState.stepsShown, saved.stepsShown);
+            if (saved.completed) appState.completed = Object.assign({}, saved.completed);
+            if (saved.rcParams) appState.rcParams = Object.assign({}, appState.rcParams, saved.rcParams);
+            if (saved.coilParams) appState.coilParams = Object.assign({}, appState.coilParams, saved.coilParams);
+          }
+        } catch (e) {
+          // Fallback to default state
+        }
+      }
+
+      buildPage();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
