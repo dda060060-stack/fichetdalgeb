@@ -1,12 +1,11 @@
-const CACHE_NAME = 'algebre-l2-cache-v3';
+const CACHE_NAME = 'algebre-l2-cache-v6';
 const FILES_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
-  './Gemini%20-svg.svg',
-  encodeURI('./Plateforme_Interactive_d_Algèbre_L2_EEA___Résolution_Compl.html')
+  './icon-512.png',
+  encodeURI('./L_Algèbre_Linéaire_Expliquée_de_Zéro_(Niveau_CP1_à_L2_EEA).html')
 ];
-
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(FILES_TO_CACHE))
