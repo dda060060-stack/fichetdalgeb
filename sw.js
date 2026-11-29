@@ -1,4 +1,4 @@
-const CACHE_NAME = 'algebre-l2-cache-v7';
+const CACHE_NAME = 'algebre-l2-cache-v11';
 const FILES_TO_CACHE = [
   './',
   './index.html',
